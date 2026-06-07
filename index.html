@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>reddycabs - Best Cab Service in Hyderabad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f59e0b',
+                        secondary: '#1f2937',
+                        accent: '#ef4444'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <i class="fas fa-taxi text-3xl text-primary mr-2"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold text-secondary" data-translate="title">Reddycabs</h1>
+                        <p class="text-sm text-gray-600" data-translate="tagline">Your Trusted Travel Partner</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition duration-300" data-translate="home">Home</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary transition duration-300" data-translate="services">Services</a>
+                    <a href="#fleet" class="text-gray-700 hover:text-primary transition duration-300" data-translate="ourFleet">Our Fleet</a>
+                    <a href="#packages" class="text-gray-700 hover:text-primary transition duration-300" data-translate="packages">Packages</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary transition duration-300" data-translate="about">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition duration-300" data-translate="contact">Contact</a>
+                </nav>
+                
+                <!-- Desktop Contact Info & Language Toggle -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="text-right hidden lg:block">
+                        <p class="text-sm text-gray-600" data-translate="callUsNow">Call Us Now</p>
+                        <p class="text-lg font-bold text-primary">+91 8106583449</p>
+                    </div>
+                    <!-- Language Toggle -->
+                    <div>
+                        <button id="languageToggle" type="button" data-ignore-scripts="true" data-action="language-toggle" class="language-toggle-btn bg-primary text-white px-3 py-1 rounded-lg text-sm font-medium hover:bg-amber-600 transition duration-300">
+                            <i class="fas fa-language mr-1"></i>
+                            <span id="languageText" data-translate="languageText">తెలుగు</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button & Language Toggle -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <!-- Mobile Language Toggle -->
+                    <button id="mobileLanguageToggle" type="button" data-ignore-scripts="true" data-action="language-toggle" class="language-toggle-btn bg-primary text-white px-2 py-1 rounded text-xs font-medium hover:bg-amber-600 transition duration-300">
+                        <i class="fas fa-language mr-1"></i>
+                        <span id="mobileLanguageText" data-translate="languageText">తెలుగు</span>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuButton" type="button" data-ignore-scripts="true" data-action="mobile-menu-toggle" class="text-gray-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t">
+                <nav class="flex flex-col space-y-4">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition duration-300" data-translate="home">Home</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary transition duration-300" data-translate="services">Services</a>
+                    <a href="#fleet" class="text-gray-700 hover:text-primary transition duration-300" data-translate="ourFleet">Our Fleet</a>
+                    <a href="#packages" class="text-gray-700 hover:text-primary transition duration-300" data-translate="packages">Packages</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary transition duration-300" data-translate="about">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition duration-300" data-translate="contact">Contact</a>
+                    <!-- Language Toggle in Mobile Menu -->
+                    <div class="pt-2 border-t border-gray-200">
+                        <button id="mobileMenuLanguageToggle" type="button" data-ignore-scripts="true" data-action="language-toggle" class="language-toggle-btn w-full bg-primary text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-amber-600 transition duration-300">
+                            <i class="fas fa-language mr-2"></i>
+                            <span id="mobileMenuLanguageText" data-translate="languageText">తెలుగు</span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-r from-gray-800 to-gray-900 text-white py-32 min-h-screen overflow-hidden">
+        <!-- Background Image with multiple fallbacks -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40" 
+             style="background-image: url('./taxi.jpg'), url('taxi.jpg'), url('./images/taxi.jpg'), url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        </div>
+        <!-- Stronger overlay for better text visibility -->
+        <div class="absolute inset-0 bg-gradient-to-r from-gray-900/70 to-black/70"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center max-w-5xl mx-auto">
+                <h1 class="text-6xl font-bold mb-4 text-white" data-translate="heroWelcome">Welcome to Reddy Cabs Service</h1>
+                <h2 class="text-3xl font-semibold mb-4 text-orange-400" data-translate="heroCarRental">'Reddy Cabs Service' Car Rental Services</h2>
+                <h3 class="text-2xl font-bold mb-6 text-yellow-400" data-translate="heroCabServices">"Reddy Cabs Service" CABS SERVICES 24X7 Call Now - +91 8106583449</h3>
+                <p class="text-xl mb-8 text-gray-200" data-translate="heroDescription">Hire taxi in Hyderabad at best price. Call now for Book outstation cabs Hyderabad. Make your Journey safe and hassle free with REDDY CABS TAXI</p>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods Section -->
+    <section class="py-20 bg-white border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <h3 id="paymentTitle" class="text-2xl font-bold text-secondary mb-2" data-translate="weAccept">We Accept</h3>
+                <p id="paymentSubtitle" class="text-gray-600" data-translate="paymentSubtitle">Multiple secure payment options for your convenience</p>
+            </div>
+            <div class="flex justify-center items-center space-x-6 md:space-x-8 flex-wrap gap-4">
+                <!-- Google Pay -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-r from-gray-600 to-gray-800 rounded-lg shadow-lg flex items-center justify-center group-hover:shadow-xl transition duration-300">
+                        <i class="fab fa-google-pay text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <span class="text-sm text-gray-600 mt-2 font-medium" data-translate="googlePay">Google Pay</span>
+                </div>
+
+                <!-- PhonePe -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-r from-purple-600 to-purple-800 rounded-lg shadow-lg flex items-center justify-center group-hover:shadow-xl transition duration-300">
+                        <i class="fas fa-mobile-alt text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <span class="text-sm text-gray-600 mt-2 font-medium" data-translate="phonePe">PhonePe</span>
+                </div>
+
+                <!-- UPI -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-r from-red-500 to-red-700 rounded-lg shadow-lg flex items-center justify-center group-hover:shadow-xl transition duration-300">
+                        <i class="fas fa-university text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <span class="text-sm text-gray-600 mt-2 font-medium" data-translate="upi">UPI</span>
+                </div>
+
+                <!-- Paytm -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-r from-gray-600 to-gray-800 rounded-lg shadow-lg flex items-center justify-center group-hover:shadow-xl transition duration-300">
+                        <i class="fas fa-wallet text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <span class="text-sm text-gray-600 mt-2 font-medium" data-translate="paytm">Paytm</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best of Srisailam Tour Packages Section -->
+    <section class="py-24 bg-gradient-to-r from-orange-400 to-orange-600">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 id="srisailamTitle" class="text-4xl font-bold text-white mb-4" data-translate="srisailamTitle">Best of Srisailam Tour Packages</h2>
+                <p id="srisailamSubtitle" class="text-xl text-orange-100" data-translate="srisailamSubtitle">Discover the spiritual journey to Srisailam with our exclusive packages</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- 1 Day Package -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 max-w-md mx-auto">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/ganapathi_temple.jpg" alt="Ganapathi Temple" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-star mr-1"></i>Sakshi Ganapathi
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-orange-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-orange-50 transition duration-300 cursor-pointer" onclick="openModal()">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4" data-translate="srisailamTourPackages">Srisailam Tour Packages</h3>
+                        <h4 id="oneDayPackage" class="text-xl font-semibold text-orange-600 mb-4" data-translate="oneDayPackage">1 Day Hyderabad To Srisailam Tour Package by Cab</h4>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Mallikarjuna Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Bramarambika Devi Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Sakshi Ganapathi Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Paladhara, Panchadhara</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Hatkeshwar Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Srisailam Dam</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Paatala Ganga</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Octopus View Point</li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-6">
+                            <a href="tel:+918106583449" class="bg-orange-500 text-white px-8 py-3 rounded-lg hover:bg-orange-600 transition duration-300 min-w-[120px] text-center">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2 Days Package -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 max-w-md mx-auto">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/ganapathi_temple_2.jpg" alt="Srisailam Temple" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-star mr-1"></i>Sakshi Ganapathi
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-orange-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-orange-50 transition duration-300 cursor-pointer" onclick="openModal()">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4" data-translate="srisailamTourPackages">Srisailam Tour Packages</h3>
+                        <h4 id="twoDayPackage" class="text-xl font-semibold text-orange-600 mb-4" data-translate="twoDayPackage">2 Days Hyderabad To Srisailam Tour Package by Cab</h4>
+                        <ul class="text-gray-600 space-y-2 mb-6">
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Mallikarjuna Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Bramarambika Devi Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Sakshi Ganapathi Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Paladhara, Panchadhara</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Hatkeshwar Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Srisailam Dam</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Paatala Ganga</li>
+                            <li><i class="fas fa-map-marker-alt text-orange-500 mr-2"></i>Octopus View Point</li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-6">
+                            <a href="tel:+918106583449" class="bg-orange-500 text-white px-8 py-3 rounded-lg hover:bg-orange-600 transition duration-300 min-w-[120px] text-center">
+                                Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Cab Tour Packages in Hyderabad Section -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 id="allTourPackagesTitle" class="text-4xl font-bold text-secondary mb-4" data-translate="allTourPackagesTitle">All Cab Tour Packages in Hyderabad</h2>
+                <p id="allTourPackagesSubtitle" class="text-xl text-gray-600" data-translate="allTourPackagesSubtitle">Explore our comprehensive collection of tour packages for all your travel needs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <!-- Srisailam Tour Package -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/shiva.JPG" alt="Srisailam Shiva Temple" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-star mr-1"></i>Spiritual
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-blue-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="srisailamTourTitle" class="text-xl font-bold text-gray-800 mb-3" data-translate="srisailamTourTitle">Srisailam Tour Packages</h3>
+                        <h4 id="srisailamTourSubtitle" class="text-lg font-semibold text-blue-600 mb-3" data-translate="srisailamTourSubtitle">2 Days Hyderabad To Srisailam Tour Package by Cab</h4>
+                        <p id="srisailamTourDesc" class="text-gray-600 text-sm mb-4" data-translate="srisailamTourDesc">Experience the divine journey to one of the 12 Jyotirlinga temples. Visit Mallikarjuna Temple, explore ancient caves, and enjoy scenic views of Krishna River.</p>
+                        <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                            <li><i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Mallikarjuna Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Bramarambika Devi Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Sakshi Ganapathi Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Srisailam Dam & Wildlife</li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-4">
+                            <a href="tel:+918106583449" class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition duration-300 text-center">
+                                <span id="bookNowBtn1" data-translate="bookNow">Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bramarambika Devi Temple Package -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/bhramarambika_devi.jpg" alt="Bramarambika Devi Temple" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-star mr-1"></i>Divine
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-pink-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-pink-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="bramarambikaTourTitle" class="text-xl font-bold text-gray-800 mb-3" data-translate="bramarambikaTourTitle">Bramarambika Devi Temple Tour</h3>
+                        <h4 id="bramarambikaTourSubtitle" class="text-lg font-semibold text-pink-600 mb-3" data-translate="bramarambikaTourSubtitle">Spiritual Journey to Divine Mother</h4>
+                        <p id="bramarambikaTourDesc" class="text-gray-600 text-sm mb-4" data-translate="bramarambikaTourDesc">Visit the sacred Bramarambika Devi Temple, one of the 18 Shakti Peethas. Experience divine blessings of Goddess Parvati in her Bramarambika form with comfortable cab service.</p>
+                        <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                            <li><i class="fas fa-map-marker-alt text-pink-500 mr-2"></i>Bramarambika Devi Temple</li>
+                            <li><i class="fas fa-map-marker-alt text-pink-500 mr-2"></i>Temple Complex Tour</li>
+                            <li><i class="fas fa-map-marker-alt text-pink-500 mr-2"></i>Darshan & Pooja</li>
+                            <li><i class="fas fa-map-marker-alt text-pink-500 mr-2"></i>Spiritual Guidance</li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-4">
+                            <a href="tel:+918106583449" class="bg-pink-500 text-white px-6 py-2 rounded-lg hover:bg-pink-600 transition duration-300 text-center">
+                                <span id="bookNowBtn2" data-translate="bookNow">Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bramarambika Devi Temple Complex -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/bhramarambika_devi_temple.jpg" alt="Bramarambika Devi Temple Complex" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-star mr-1"></i>Sacred
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-purple-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-purple-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="templeComplexTitle" class="text-xl font-bold text-gray-800 mb-3" data-translate="templeComplexTitle">Temple Complex Tour</h3>
+                        <h4 id="templeComplexSubtitle" class="text-lg font-semibold text-purple-600 mb-3" data-translate="templeComplexSubtitle">Complete Spiritual Experience</h4>
+                        <p id="templeComplexDesc" class="text-gray-600 text-sm mb-4" data-translate="templeComplexDesc">Explore the entire Bramarambika Devi Temple complex with detailed architecture tour, ancient sculptures, and spiritual significance of this divine abode.</p>
+                        <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                            <li><i class="fas fa-map-marker-alt text-purple-500 mr-2"></i>Main Temple Architecture</li>
+                            <li><i class="fas fa-map-marker-alt text-purple-500 mr-2"></i>Ancient Sculptures</li>
+                            <li><i class="fas fa-map-marker-alt text-purple-500 mr-2"></i>Temple History Tour</li>
+                            <li><i class="fas fa-map-marker-alt text-purple-500 mr-2"></i>Spiritual Significance</li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-4">
+                            <a href="tel:+918106583449" class="bg-purple-500 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition duration-300 text-center">
+                                <span id="bookNowBtn3" data-translate="bookNow">Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hourly Cab Package 1 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/download.jpg" alt="Hourly Cab Service" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-clock mr-1"></i>Hourly
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-green-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-green-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="hourlyCabTitle1" class="text-xl font-bold text-gray-800 mb-3" data-translate="hourlyCabTitle1">Hourly Cab Packages</h3>
+                        <h4 id="hourlyCabSubtitle1" class="text-lg font-semibold text-green-600 mb-3" data-translate="hourlyCabSubtitle1">8 Hours / 80 Kms Cab Package</h4>
+                        <p id="hourlyCabDesc1" class="text-gray-600 text-sm mb-4" data-translate="hourlyCabDesc1">Perfect for local sightseeing, shopping, business meetings, or multi-stop trips within Hyderabad. Flexible timing with professional drivers.</p>
+                        <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="eightHoursDuration">8 Hours Duration</span></li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="eightyKmsIncluded">80 Kms Included</span></li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="professionalDriverService">Professional Driver</span></li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="flexibleTiming">Flexible Timing</span></li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-4">
+                            <a href="tel:+918106583449" class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition duration-300 text-center">
+                                <span id="bookNowBtn4" data-translate="bookNow">Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hourly Cab Package 2 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/cabs-4col.webp" alt="Hourly Cab Service" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-clock mr-1"></i>Premium
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-orange-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-orange-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="hourlyCabTitle2" class="text-xl font-bold text-gray-800 mb-3" data-translate="hourlyCabTitle2">Premium Hourly Service</h3>
+                        <h4 id="hourlyCabSubtitle2" class="text-lg font-semibold text-orange-600 mb-3" data-translate="hourlyCabSubtitle2">8 Hours / 80 Kms Premium Package</h4>
+                        <p id="hourlyCabDesc2" class="text-gray-600 text-sm mb-4" data-translate="hourlyCabDesc2">Enhanced hourly service with luxury vehicles, complimentary amenities, and priority booking for premium travel experience in Hyderabad.</p>
+                        <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                            <li><i class="fas fa-star text-orange-500 mr-2"></i><span data-translate="luxuryVehicles">Luxury Vehicles</span></li>
+                            <li><i class="fas fa-star text-orange-500 mr-2"></i><span data-translate="premiumDriver">Premium Driver</span></li>
+                            <li><i class="fas fa-star text-orange-500 mr-2"></i><span data-translate="complimentaryWater">Complimentary Water</span></li>
+                            <li><i class="fas fa-star text-orange-500 mr-2"></i><span data-translate="priorityBooking">Priority Booking</span></li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-4">
+                            <a href="tel:+918106583449" class="bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition duration-300 text-center">
+                                <span id="bookNowBtn5" data-translate="bookNow">Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hyderabad Temple Tour Package -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/dakshin-badrinath-temple-370x444.webp" alt="Dakshin Badrinath Temple" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-star mr-1"></i>Temple
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-yellow-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-yellow-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="hyderabadTempleTourTitle" class="text-xl font-bold text-gray-800 mb-3" data-translate="hyderabadTempleTourTitle">Hyderabad Temple Tour Packages</h3>
+                        <h4 id="hyderabadTempleTourSubtitle" class="text-lg font-semibold text-yellow-600 mb-3" data-translate="hyderabadTempleTourSubtitle">Dakshin Badrinath Temple + Wargal Saraswati Temple Tour</h4>
+                        <p id="hyderabadTempleTourDesc" class="text-gray-600 text-sm mb-4" data-translate="hyderabadTempleTourDesc">Explore the sacred Dakshin Badrinath Temple (Southern Badrinath) and the divine Wargal Saraswati Temple. Experience spiritual bliss with our comfortable cab service to these holy destinations around Hyderabad.</p>
+                        <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                            <li><i class="fas fa-map-marker-alt text-yellow-500 mr-2"></i><span data-translate="dakshingBadrinathTemple">Dakshin Badrinath Temple</span></li>
+                            <li><i class="fas fa-map-marker-alt text-yellow-500 mr-2"></i><span data-translate="wargalSaraswatiTemple">Wargal Saraswati Temple</span></li>
+                            <li><i class="fas fa-map-marker-alt text-yellow-500 mr-2"></i><span data-translate="templeArchitectureTour">Temple Architecture Tour</span></li>
+                            <li><i class="fas fa-map-marker-alt text-yellow-500 mr-2"></i><span data-translate="spiritualDarshan">Spiritual Darshan</span></li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-4">
+                            <a href="tel:+918106583449" class="bg-yellow-500 text-white px-6 py-2 rounded-lg hover:bg-yellow-600 transition duration-300 text-center">
+                                <span id="bookNowBtn6" data-translate="bookNow">Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yadagirigutta Temple Tour Package -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/Yadadri-Sri-Lakshmi-Narasimha-Swamy-Temple-370x444.webp" alt="Yadagirigutta Sri Lakshmi Narasimha Swamy Temple" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-star mr-1"></i>Sacred
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-red-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-red-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="yadagiriguttaTourTitle" class="text-xl font-bold text-gray-800 mb-3" data-translate="yadagiriguttaTourTitle">Yadagirigutta Temple Tour Packages</h3>
+                        <h4 id="yadagiriguttaTourSubtitle" class="text-lg font-semibold text-red-600 mb-3" data-translate="yadagiriguttaTourSubtitle">Hyderabad To Yadagirigutta + Swarnagiri Temple Cab Tour</h4>
+                        <p id="yadagiriguttaTourDesc" class="text-gray-600 text-sm mb-4" data-translate="yadagiriguttaTourDesc">Visit the famous Yadagirigutta Sri Lakshmi Narasimha Swamy Temple and the sacred Swarnagiri Temple. Experience divine blessings with our comfortable cab service to these revered spiritual destinations.</p>
+                        <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                            <li><i class="fas fa-map-marker-alt text-red-500 mr-2"></i><span data-translate="yadagiriguttaTemple">Yadagirigutta Temple</span></li>
+                            <li><i class="fas fa-map-marker-alt text-red-500 mr-2"></i><span data-translate="swarnagiriTemple">Swarnagiri Temple</span></li>
+                            <li><i class="fas fa-map-marker-alt text-red-500 mr-2"></i><span data-translate="lakshmiNarasimhaDarshan">Lakshmi Narasimha Darshan</span></li>
+                            <li><i class="fas fa-map-marker-alt text-red-500 mr-2"></i><span data-translate="templeComplexTour">Temple Complex Tour</span></li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-4">
+                            <a href="tel:+918106583449" class="bg-red-500 text-white px-6 py-2 rounded-lg hover:bg-red-600 transition duration-300 text-center">
+                                <span id="bookNowBtn7" data-translate="bookNow">Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dam & Scenic Tour Package -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/dam.jpg" alt="Srisailam Dam" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-star mr-1"></i>Scenic
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-cyan-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-cyan-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="damScenicTourTitle" class="text-xl font-bold text-gray-800 mb-3" data-translate="damScenicTourTitle">Dam & Scenic Tour Packages</h3>
+                        <h4 id="damScenicTourSubtitle" class="text-lg font-semibold text-cyan-600 mb-3" data-translate="damScenicTourSubtitle">Srisailam Dam + Scenic Views Tour</h4>
+                        <p id="damScenicTourDesc" class="text-gray-600 text-sm mb-4" data-translate="damScenicTourDesc">Explore the magnificent Srisailam Dam on Krishna River. Enjoy breathtaking scenic views, boating facilities, and visit nearby attractions with our comfortable cab service.</p>
+                        <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                            <li><i class="fas fa-map-marker-alt text-cyan-500 mr-2"></i><span data-translate="srisailamDamLocation">Srisailam Dam</span></li>
+                            <li><i class="fas fa-map-marker-alt text-cyan-500 mr-2"></i><span data-translate="krishnaRiverViews">Krishna River Views</span></li>
+                            <li><i class="fas fa-map-marker-alt text-cyan-500 mr-2"></i><span data-translate="boatingFacilities">Boating Facilities</span></li>
+                            <li><i class="fas fa-map-marker-alt text-cyan-500 mr-2"></i><span data-translate="photographySpots">Photography Spots</span></li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-4">
+                            <a href="tel:+918106583449" class="bg-cyan-500 text-white px-6 py-2 rounded-lg hover:bg-cyan-600 transition duration-300 text-center">
+                                <span id="bookNowBtn8" data-translate="bookNow">Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hyderabad Sightseeing Package -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/charminar_1.jpg" alt="Charminar Hyderabad" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-star mr-1"></i>Heritage
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-indigo-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-indigo-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-eye text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 id="hyderabadSightseeingTitle" class="text-xl font-bold text-gray-800 mb-3" data-translate="hyderabadSightseeingTitle">Hyderabad Sightseeing Packages</h3>
+                        <h4 id="hyderabadSightseeingSubtitle" class="text-lg font-semibold text-indigo-600 mb-3" data-translate="hyderabadSightseeingSubtitle">Hyderabad City Sightseeing Package (Option 1)</h4>
+                        <p id="hyderabadSightseeingDesc" class="text-gray-600 text-sm mb-4" data-translate="hyderabadSightseeingDesc">Discover the rich heritage and modern attractions of Hyderabad. Visit iconic landmarks like Charminar, Golconda Fort, Hussain Sagar Lake, and experience the vibrant culture of the City of Pearls.</p>
+                        <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                            <li><i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>Charminar & Mecca Masjid</li>
+                            <li><i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>Golconda Fort</li>
+                            <li><i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>Hussain Sagar Lake</li>
+                            <li><i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>Salar Jung Museum</li>
+                        </ul>
+                        <div class="flex justify-center items-center mt-4">
+                            <a href="tel:+918106583449" class="bg-indigo-500 text-white px-6 py-2 rounded-lg hover:bg-indigo-600 transition duration-300 text-center">
+                                <span id="bookNowBtn9" data-translate="bookNow">Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hyderabad City Attractions Section -->
+    <section class="py-24 bg-gradient-to-br from-blue-50 to-indigo-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-secondary mb-4" data-translate="hyderabadAttractionsTitle">Top Hyderabad City Attractions</h2>
+                <p class="text-xl text-gray-600" data-translate="hyderabadAttractionsSubtitle">Explore the historical and cultural landmarks of the City of Pearls</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <!-- Golconda Fort -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/golcode.jpg" alt="Golconda Fort" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-monument mr-1"></i>Historical
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-amber-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-amber-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-camera text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3" data-translate="golcondaFort">Golconda Fort</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-translate="golcondaFortDesc">Magnificent 13th-century fortress known for its acoustic marvels, royal tombs, and panoramic city views. A UNESCO World Heritage Site showcase.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-semibold text-sm" data-translate="duration">Duration: 2-3 hours</span>
+                            <button class="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition duration-300" data-translate="bookNow">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zoo Park -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/zoo.webp" alt="Hyderabad Zoo" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-paw mr-1"></i>Wildlife
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-green-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-green-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-heart text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3" data-translate="zooPark">Zoo Park</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-translate="zooParkDesc">Nehru Zoological Park - one of India's largest zoos featuring diverse wildlife including tigers, lions, elephants, and exotic birds in natural habitats.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-semibold text-sm" data-translate="duration">Duration: 3-4 hours</span>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-300" data-translate="bookNow">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charminar -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/charminar_1.jpg" alt="Charminar" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-crown mr-1"></i>Iconic
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-purple-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-purple-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-star text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3" data-translate="charminar">Charminar</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-translate="charminarDesc">Hyderabad's iconic symbol built in 1591, featuring stunning Indo-Islamic architecture. Explore the bustling bazaars and famous Laad Bazaar nearby.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-semibold text-sm" data-translate="duration">Duration: 1-2 hours</span>
+                            <button class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition duration-300" data-translate="bookNow">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Salar Jung Museum -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/salarjung.webp" alt="Salar Jung Museum" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-university mr-1"></i>Museum
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-red-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-red-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-gem text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3" data-translate="salarJungMuseum">Salar Jung Museum</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-translate="salarJungMuseumDesc">World's largest one-man collection featuring artifacts from around the globe. Famous for the Veiled Rebecca sculpture and musical clock.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-semibold text-sm" data-translate="duration">Duration: 2-3 hours</span>
+                            <button class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition duration-300" data-translate="bookNow">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Birla Mandir -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/birlaTemple.webp" alt="Birla Mandir" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-om mr-1"></i>Temple
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-orange-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-orange-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-peace text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3" data-translate="birlaMandir">Birla Mandir</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-translate="birlaMandirDesc">Beautiful white marble temple dedicated to Lord Venkateswara, offering spectacular city views from Naubat Pahad hilltop. Peaceful spiritual experience.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-semibold text-sm" data-translate="duration">Duration: 1-2 hours</span>
+                            <button class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition duration-300" data-translate="bookNow">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Birla Museum -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/Birla-Science-Museum-Hyderabad.jpg" alt="Birla Museum" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-sm font-medium shadow-lg">
+                                <i class="fas fa-microscope mr-1"></i>Science
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-white text-indigo-500 w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:bg-indigo-50 transition duration-300 cursor-pointer">
+                                <i class="fas fa-rocket text-lg"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3" data-translate="birlaMuseum">Birla Museum</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-translate="birlaMuseumDesc">Interactive science and technology museum with planetarium shows. Perfect for families with children to explore astronomy and scientific wonders.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-semibold text-sm" data-translate="duration">Duration: 2-3 hours</span>
+                            <button class="bg-indigo-500 text-white px-4 py-2 rounded-lg hover:bg-indigo-600 transition duration-300" data-translate="bookNow">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="text-center mt-12">
+                <div class="bg-white rounded-lg shadow-lg p-8 max-w-2xl mx-auto">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4" data-translate="cityTourPackage">Complete City Tour Package</h3>
+                    <p class="text-gray-600 mb-6" data-translate="cityTourPackageDesc">Visit all these amazing attractions in a single day with our comprehensive Hyderabad city tour package. Comfortable cab, professional driver, and flexible timing.</p>
+                    <div class="flex justify-center">
+                        <button class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-amber-600 transition duration-300 flex items-center justify-center" data-translate="bookFullTour">
+                            <i class="fas fa-calendar-check mr-2"></i>Book Full City Tour
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-secondary mb-4" data-translate="ourServices">Our Services</h2>
+                <p class="text-xl text-gray-600" data-translate="servicesSubtitle">Comprehensive cab services for all your travel needs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto justify-items-center">
+                <!-- City Tours -->
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition duration-300">
+                    <div class="text-5xl text-primary mb-4">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="cityTours">City Tours</h3>
+                    <p class="text-gray-600 mb-6" data-translate="cityToursDesc">Explore Hyderabad's famous landmarks, historical sites, and cultural attractions with our experienced drivers.</p>
+                    <ul class="text-left text-gray-600 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="charminarMeccaMasjid">Charminar & Mecca Masjid</span></li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="golcondaFortService">Golconda Fort</span></li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="ramojiFilmCityService">Ramoji Film City</span></li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="hussainSagarLakeService">Hussain Sagar Lake</span></li>
+                    </ul>
+                    <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-amber-600 transition duration-300" data-translate="bookTour">
+                        Book Tour
+                    </button>
+                </div>
+                
+                <!-- Outstation -->
+                <div class="bg-white rounded-lg shadow-lg p-8 text-center hover:shadow-xl transition duration-300">
+                    <div class="text-5xl text-primary mb-4">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-translate="outstationTrips">Outstation Trips</h3>
+                    <p class="text-gray-600 mb-6" data-translate="outstationTripsDesc">Comfortable intercity travel to popular destinations around Hyderabad and beyond.</p>
+                    <ul class="text-left text-gray-600 space-y-2 mb-6">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="tirupatiShirdi"></span>Tirupati & Shirdi</span></li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="bangaloreChennai">Bangalore & Chennai</span></li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="goaMumbai">Goa & Mumbai</span></li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><span data-translate="flexiblePackages">Flexible Packages</span></li>
+                    </ul>
+                    <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-amber-600 transition duration-300" data-translate="bookTrip">
+                        Book Trip
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Srisailam Dam Section -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-secondary mb-4" data-translate="srisailamDamTitle">Srisailam Dam - Nature's Marvel</h2>
+                <p class="text-xl text-gray-600" data-translate="srisailamDamSubtitle">Experience the magnificent Srisailam Dam on Krishna River with breathtaking views and serene boat rides</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Dam Image -->
+                <div class="relative">
+                    <img src="images/dam.jpg" alt="Srisailam Dam" class="w-full h-96 object-cover rounded-lg shadow-xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Srisailam Dam</h3>
+                        <p class="text-lg opacity-90">Krishna River's Majestic Beauty</p>
+                    </div>
+                </div>
+                
+                <!-- Dam Details -->
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-4" data-translate="srisailamDamHeading">Discover Srisailam Dam</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed mb-6" data-translate="srisailamDamDescription">
+                            The Srisailam Dam, built across the Krishna River, is one of India's largest hydroelectric projects. 
+                            Located amidst the scenic Nallamala Hills, it offers spectacular views, boating facilities, and a 
+                            peaceful retreat from city life. The dam creates a massive reservoir that enhances the natural beauty 
+                            of the Srisailam region.
+                        </p>
+                    </div>
+                    
+                    <!-- Dam Features -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-ruler-vertical text-blue-500 text-xl mr-3"></i>
+                                <h4 class="font-semibold text-gray-800" data-translate="damHeight">Dam Height</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm" data-translate="damHeightDesc">145 meters tall - one of India's tallest masonry dams with impressive engineering</p>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-route text-green-500 text-xl mr-3"></i>
+                                <h4 class="font-semibold text-gray-800" data-translate="distanceFromHyderabad">Distance from Hyderabad</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm" data-translate="distanceFromHyderabadDesc">230 kilometers - approximately 4-5 hours comfortable drive from Hyderabad</p>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-camera text-orange-500 text-xl mr-3"></i>
+                                <h4 class="font-semibold text-gray-800" data-translate="photographySpots">Photography Spots</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm" data-translate="photographySpotsDesc">Capture breathtaking sunrise and sunset views over the Krishna River</p>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <div class="flex items-center mb-2">
+                                <i class="fas fa-leaf text-purple-500 text-xl mr-3"></i>
+                                <h4 class="font-semibold text-gray-800" data-translate="wildlifeSanctuary">Wildlife Sanctuary</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm" data-translate="wildlifeSanctuaryDesc">Explore the nearby Srisailam Wildlife Sanctuary and forest areas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-secondary mb-4" data-translate="tourPackagesTitle">Tour Packages</h2>
+                <p class="text-xl text-gray-600" data-translate="tourPackagesSubtitle">Pre-designed packages for popular destinations</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Hyderabad City Tour -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/charminar_1.jpg" alt="Charminar Hyderabad" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <h3 class="text-lg font-bold" data-translate="hyderabadCityTourTitle">Hyderabad City Tour</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-3" data-translate="fullDayHyderabadTour">Full Day Hyderabad Tour</h4>
+                        <ul class="text-gray-600 space-y-2 mb-5">
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="charminarLaadBazaar">Charminar & Laad Bazaar</span></li>
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="golcondaFort">Golconda Fort</span></li>
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="qutbShahiTombs">Qutb Shahi Tombs</span></li>
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="hussainSagarLake">Hussain Sagar Lake</span></li>
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="birlaMandir">Birla Mandir</span></li>
+                        </ul>
+                        <div class="flex justify-center items-center">
+                            <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-amber-600 transition duration-300" data-translate="bookNow">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ramoji Film City -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-200 overflow-hidden relative">
+                        <img src="images/Ramoji-Film-City-1.webp" alt="Ramoji Film City" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <h3 class="text-lg font-bold" data-translate="ramojiFilmCityTitle">Ramoji Film City</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-3" data-translate="filmCityTourPackage">Film City Tour Package</h4>
+                        <ul class="text-gray-600 space-y-2 mb-5">
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="ramojiFilmCityEntry">Ramoji Film City Entry</span></li>
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="filmSetsStudios">Film Sets & Studios</span></li>
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="adventureSports">Adventure Sports</span></li>
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="birdPark">Bird Park</span></li>
+                            <li><i class="fas fa-map-marker-alt text-primary mr-2"></i><span data-translate="roundTripTransfer">Round Trip Transfer</span></li>
+                        </ul>
+                        <div class="flex justify-center items-center">
+                            <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-amber-600 transition duration-300" data-translate="bookNow">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-secondary mb-4" data-translate="whyChooseUs">Why Choose Us?</h2>
+                <p class="text-xl text-gray-600" data-translate="whyChooseUsSubtitle">Experience the difference with our premium cab services</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-translate="safeSecure">Safe & Secure</h3>
+                    <p class="text-gray-600" data-translate="safeSecureDesc">GPS tracking, verified drivers, and 24/7 customer support for your safety.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-translate="alwaysOnTime">Always On Time</h3>
+                    <p class="text-gray-600" data-translate="alwaysOnTimeDesc">Punctual service with real-time tracking and professional drivers.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-rupee-sign text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-translate="bestPrices">Best Prices</h3>
+                    <p class="text-gray-600" data-translate="bestPricesDesc">Transparent pricing with no hidden charges. Best rates in the city.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-translate="support247">24/7 Support</h3>
+                    <p class="text-gray-600" data-translate="support247Desc">Round-the-clock customer service for all your travel needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-secondary mb-4">Contact Us</h2>
+                <p class="text-xl text-gray-600">Get in touch for bookings and inquiries</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-center">
+                <!-- Contact Image -->
+                <div class="text-center">
+                    <div class="relative w-full">
+                        <img src="images/enova.jpg" alt="Enova Fista - Reddycabs Service" class="w-full h-96 mx-auto shadow-xl object-contain">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <div class="space-y-8">
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2" data-translate="callUs">Call Us</h4>
+                                <p class="text-gray-600">+91 8106583449</p>
+                                <p class="text-gray-600">+91 8106583449</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2" data-translate="emailUs">Email Us</h4>
+                                <p class="text-gray-600">reddycabssarvice@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2" data-translate="visitUs">Visit Us</h4>
+                                <p class="text-gray-600">Alkapur Twp<br>Manikonda, Hyderabad, Telangana 500089</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2" data-translate="workingHours">Working Hours</h4>
+                                <p class="text-gray-600" data-translate="workingHoursText">24/7 Service Available</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold mb-4" data-translate="followUs">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-gray-700 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-800 transition duration-300">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-gray-700 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-gray-800 transition duration-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-pink-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-700 transition duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-green-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-green-700 transition duration-300">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-taxi text-2xl text-primary mr-2"></i>
+                        <h3 class="text-xl font-bold" data-translate="footerCompanyName">reddycabs</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4" data-translate="footerDescription">Your trusted travel partner in Hyderabad. Safe, reliable, and comfortable cab services for all your transportation needs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-primary transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-primary transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-primary transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-primary transition duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="footerQuickLinks">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-primary transition duration-300" data-translate="home">Home</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-primary transition duration-300" data-translate="services">Services</a></li>
+                        <li><a href="#fleet" class="text-gray-300 hover:text-primary transition duration-300" data-translate="ourFleet">Our Fleet</a></li>
+                        <li><a href="#packages" class="text-gray-300 hover:text-primary transition duration-300" data-translate="packages">Packages</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-primary transition duration-300" data-translate="about">About</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-primary transition duration-300" data-translate="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="footerOurServices">Our Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition duration-300" data-translate="footerAirportTransfer">Airport Transfer</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition duration-300" data-translate="footerCityTours">City Tours</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition duration-300" data-translate="footerOutstationTrips">Outstation Trips</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition duration-300" data-translate="footerWeddingCars">Wedding Cars</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition duration-300" data-translate="footerCorporateTravel">Corporate Travel</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-primary transition duration-300" data-translate="footer247Service">24/7 Service</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="footerContactInfo">Contact Info</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-primary mr-3"></i>
+                            <span class="text-gray-300">+91 8106583449</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-300">reddycabssarvice@gmail.com</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mr-3 mt-1"></i>
+                            <span class="text-gray-300" data-translate="footerAddress">Alkapur Twp<br>Manikonda, Hyderabad, Telangana 500089</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400 text-sm mt-2">&copy; Reddy Cabs, All Right Reserved. Designed By <a href="https://www.bahizo.com/" target="_blank" class="underline hover:text-primary transition duration-300">Bahizo Software Solutions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="fixed bottom-24 right-6 z-50">
+        <a href="https://wa.me/918106583449" target="_blank" class="bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition duration-300 animate-pulse">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- Floating Call Button -->
+    <div class="fixed bottom-24 left-6 z-50">
+        <a href="tel:+918106583449" class="bg-primary text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-amber-600 transition duration-300 animate-pulse">
+            <i class="fas fa-phone text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="fixed bottom-6 right-6 bg-primary text-white w-12 h-12 rounded-full shadow-lg hover:bg-amber-600 transition duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Sakshi Ganapathi Modal -->
+    <div id="sakshiModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b border-gray-200 p-4 flex justify-between items-center">
+                <h2 class="text-2xl font-bold text-gray-800">Sakshi Ganapathi Temple</h2>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <img src="images/ganapathi_temple.jpg" alt="Sakshi Ganapathi Temple" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-orange-600">Sacred Significance</h3>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            The sacred Srisailam is ancient and elaborate in its historic significance. This holy precinct is home to many sacred temples, Ashrams, Mutts, water bodies and picturesque beauty.
+                        </p>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            Sakshi Ganapathi temple is located 2 km east of the main temple. Since Ganapathi presents proof that each devotee has visited Srisailam to Lord Shiva in Kailasa, he is called Sakshi Ganapathi.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 space-y-4">
+                    <h3 class="text-xl font-semibold text-orange-600">Divine Description</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        He is sculpted beautifully out of a black stone. His trunk is folded to his left and seems to write down the names of the devotees who visit Srisailam. The devotees who worship Srisailam visit Sakshi Ganapathi and tell him their Gotra names.
+                    </p>
+                    
+                    <h3 class="text-xl font-semibold text-orange-600">Spiritual Significance</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        The Aaagamas detail the significance of Sakshi Ganapathi. He represents time. Time is the observer of all and holds proof. Sakshi means that which holds proof of each second. Sakshi Ganapathi observes all, holds proof of their acts and delivers good and bad that they deserve.
+                    </p>
+                    
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        We can live in peace if we know someone holds proof of our good acts. Even if we forget, he never does. Such god who holds the power of many destinies is Sakshi Ganapathi.
+                    </p>
+                    
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        While Ganesh considered his parents his whole world, Kumaraswamy established that the whole world is filled with Shiva-Shakti. World's Mother and Father, Lord Shiva and Goddess Parvathi with all the powers vested in them start their journey towards, Earth's Kailasa, the world's centre, home to Vedas, Upasanakendra, their new called home, Srisaila Kshetram. Ganapathi also joins them to reside in Srisailam.
+                    </p>
+                    
+                    <h3 class="text-xl font-semibold text-orange-600">Temple Architecture</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        The idol that can be seen now is placed here 3 and a half decades ago. There used to be an ancient idol here which has been replaced by a new one. The 16 columns of the front facing hall along with four columns of the inner hall have been brought together by walls to form a sanctum in which the idol has been placed.
+                    </p>
+                    
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        On the three sides on the outside of the sanctum are depictions of NatyaGanapathi and Shivarchana made using cement. Devasthanam has organised Paroksha seva facility for devotees to take part in Ganapathi homam that takes place here.
+                    </p>
+                    
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        The cemented walls of the front facing wall have been inscribed with Naradatumbarulu. Skanda Puranas and other Puranas have not mentioned this Ganapathi.
+                    </p>
+                    
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        Also, daily prayers and rituals are offered here. So all devotees are requested to abide by the devasthanam regulations and worship the ancient and significant Sakshi Ganapathi at Srisailam Sarvam.
+                    </p>
+                    
+                    <div class="mt-6 p-4 bg-orange-50 rounded-lg">
+                        <p class="text-orange-800 font-medium text-center">
+                            Bhramaramba Sameta Mallikarjuna Charanaravindarpanamastu
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour Package Details Modal -->
+    <div id="tourPackageModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <!-- Modal Header -->
+                <div class="sticky top-0 bg-white border-b border-gray-200 p-6 flex justify-between items-center z-10">
+                    <h2 id="modalTitle" class="text-2xl font-bold text-gray-800">Tour Package Details</h2>
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl font-bold">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Modal Content -->
+                <div class="p-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Image Section -->
+                        <div class="space-y-4">
+                            <img id="modalImage" src="" alt="" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                            <div id="modalGallery" class="grid grid-cols-3 gap-2">
+                                <!-- Additional images will be added here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Details Section -->
+                        <div class="space-y-4">
+                            <div>
+                                <h3 id="modalSubtitle" class="text-xl font-semibold text-blue-600 mb-2"></h3>
+                                <p id="modalDescription" class="text-gray-600 leading-relaxed"></p>
+                            </div>
+                            
+                            <!-- Tour Highlights -->
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-3">
+                                    <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Tour Highlights
+                                </h4>
+                                <ul id="modalHighlights" class="space-y-2">
+                                    <!-- Highlights will be populated here -->
+                                </ul>
+                            </div>
+                            
+                            <!-- Tour Details -->
+                            <div>
+                                <h4 class="text-lg font-semibold text-gray-800 mb-3">
+                                    <i class="fas fa-info-circle text-green-500 mr-2"></i>Tour Details
+                                </h4>
+                                <div id="modalTourDetails" class="space-y-2">
+                                    <!-- Tour details will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Pricing & Booking -->
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="text-lg font-semibold text-gray-800 mb-3">
+                                    <i class="fas fa-phone text-orange-500 mr-2"></i>Book Your Tour
+                                </h4>
+                                <p class="text-gray-600 mb-4">Contact us for custom pricing and availability</p>
+                                <div class="flex gap-3">
+                                    <a href="tel:+918106583449" class="flex-1 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300 text-center">
+                                        <i class="fas fa-phone mr-2"></i>Call Now
+                                    </a>
+                                    <a href="https://wa.me/918106583449" class="flex-1 bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition duration-300 text-center">
+                                        <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Language Toggle Functionality
+        let currentLanguage = 'english';
+        
+        // Tour Package Data
+        const tourPackagesData = {
+            srisailam: {
+                title: "Srisailam Tour Packages",
+                subtitle: "2 Days Hyderabad To Srisailam Tour Package by Cab",
+                description: "Experience the divine journey to one of the 12 Jyotirlinga temples. Visit Mallikarjuna Temple, explore ancient caves, and enjoy scenic views of Krishna River.",
+                image: "images/shive.jpg",
+                highlights: [
+                    "Mallikarjuna Jyotirlinga Temple",
+                    "Bramarambika Devi Temple", 
+                    "Sakshi Ganapathi Temple",
+                    "Srisailam Dam & Wildlife",
+                    "Ancient Cave Temples",
+                    "Krishna River Boating"
+                ],
+                details: [
+                    "Duration: 2 Days / 1 Night",
+                    "Distance: 230 km from Hyderabad",
+                    "Best Time: October to March",
+                    "Includes: Transportation, Guide",
+                    "Pick-up: Any location in Hyderabad"
+                ]
+            },
+            bramarambika: {
+                title: "Bramarambika Devi Temple Tour",
+                subtitle: "Spiritual Journey to Divine Mother",
+                description: "Visit the sacred Bramarambika Devi Temple, one of the 18 Shakti Peethas. Experience divine blessings of Goddess Parvati in her Bramarambika form.",
+                image: "images/bhramarambika_devi.jpg",
+                highlights: [
+                    "Bramarambika Devi Temple",
+                    "Shakti Peetha Significance",
+                    "Temple Complex Tour",
+                    "Divine Darshan Experience",
+                    "Spiritual Guidance",
+                    "Temple Architecture"
+                ],
+                details: [
+                    "Duration: 1 Day",
+                    "Distance: 230 km from Hyderabad", 
+                    "Temple Timings: 4:00 AM - 10:00 PM",
+                    "Includes: Transportation, Guide",
+                    "Special Poojas Available"
+                ]
+            },
+            templeComplex: {
+                title: "Temple Complex Tour",
+                subtitle: "Complete Spiritual Experience",
+                description: "Explore the entire Bramarambika Devi Temple complex with detailed architecture tour, ancient sculptures, and spiritual significance.",
+                image: "images/bhramarambika_devi_temple.jpg",
+                highlights: [
+                    "Main Temple Architecture",
+                    "Ancient Sculptures Gallery",
+                    "Temple History & Heritage",
+                    "Spiritual Significance Tour",
+                    "Photography Sessions",
+                    "Cultural Experience"
+                ],
+                details: [
+                    "Duration: 4-6 Hours",
+                    "Guided Tour Included",
+                    "Photography Allowed",
+                    "Heritage Architecture Focus",
+                    "Cultural Commentary"
+                ]
+            },
+            hourlyCab1: {
+                title: "Hourly Cab Packages",
+                subtitle: "8 Hours / 80 Kms Cab Package",
+                description: "Perfect for local sightseeing, shopping, business meetings, or multi-stop trips within Hyderabad. Flexible timing with professional drivers.",
+                image: "images/tepmo.webp",
+                highlights: [
+                    "8 Hours Service",
+                    "80 Kilometers Coverage",
+                    "Professional Driver",
+                    "AC Vehicle",
+                    "Flexible Timing",
+                    "Multiple Stops Allowed"
+                ],
+                details: [
+                    "Duration: 8 Hours",
+                    "Distance: 80 Kilometers",
+                    "Vehicle: AC Sedan/Hatchback",
+                    "Driver: Professional & Experienced",
+                    "Fuel: Included in Package"
+                ]
+            },
+            hourlyCab2: {
+                title: "Premium Hourly Service",
+                subtitle: "8 Hours / 80 Kms Premium Package",
+                description: "Enhanced hourly service with luxury vehicles, complimentary amenities, and priority booking for premium travel experience.",
+                image: "images/tepmo.webp",
+                highlights: [
+                    "Luxury Vehicles",
+                    "Premium Driver Service",
+                    "Complimentary Water",
+                    "Priority Booking",
+                    "Enhanced Comfort",
+                    "VIP Treatment"
+                ],
+                details: [
+                    "Duration: 8 Hours",
+                    "Distance: 80 Kilometers", 
+                    "Vehicle: Luxury Sedan/SUV",
+                    "Amenities: Water, Tissues",
+                    "Priority Support: 24/7"
+                ]
+            },
+            hyderabadTemple: {
+                title: "Hyderabad Temple Tour Packages",
+                subtitle: "Dakshin Badrinath Temple + Wargal Saraswati Temple Tour",
+                description: "Explore the sacred Dakshin Badrinath Temple (Southern Badrinath) and the divine Wargal Saraswati Temple. Experience spiritual bliss around Hyderabad.",
+                image: "images/dakshin-badrinath-temple-370x444.webp",
+                highlights: [
+                    "Dakshin Badrinath Temple",
+                    "Wargal Saraswati Temple",
+                    "Temple Architecture Tour",
+                    "Spiritual Darshan",
+                    "Local Heritage Sites",
+                    "Cultural Experience"
+                ],
+                details: [
+                    "Duration: 1 Day",
+                    "Distance: 60-80 km from Hyderabad",
+                    "Best Time: Early Morning",
+                    "Includes: Transportation, Guide",
+                    "Temple Significance Explained"
+                ]
+            },
+            yadagirigutta: {
+                title: "Yadagirigutta Temple Tour Packages", 
+                subtitle: "Hyderabad To Yadagirigutta + Swarnagiri Temple Cab Tour",
+                description: "Visit the famous Yadagirigutta Sri Lakshmi Narasimha Swamy Temple and the sacred Swarnagiri Temple. Experience divine blessings.",
+                image: "images/Yadadri-Sri-Lakshmi-Narasimha-Swamy-Temple-370x444.webp",
+                highlights: [
+                    "Yadagirigutta Temple",
+                    "Swarnagiri Temple",
+                    "Lakshmi Narasimha Darshan",
+                    "Temple Complex Tour",
+                    "Spiritual Significance",
+                    "Photography Spots"
+                ],
+                details: [
+                    "Duration: 1 Day",
+                    "Distance: 60 km from Hyderabad",
+                    "Temple Timings: 4:00 AM - 9:00 PM", 
+                    "Includes: Transportation, Guide",
+                    "Special Darshan Available"
+                ]
+            },
+            damScenic: {
+                title: "Dam & Scenic Tour Packages",
+                subtitle: "Srisailam Dam + Scenic Views Tour", 
+                description: "Explore the magnificent Srisailam Dam on Krishna River. Enjoy breathtaking scenic views, boating facilities, and nearby attractions.",
+                image: "images/dam.jpg",
+                highlights: [
+                    "Srisailam Dam",
+                    "Krishna River Views",
+                    "Boating Facilities",
+                    "Photography Spots",
+                    "Scenic Viewpoints",
+                    "Nature Experience"
+                ],
+                details: [
+                    "Duration: 1 Day",
+                    "Distance: 230 km from Hyderabad",
+                    "Best Time: October to March",
+                    "Activities: Boating, Sightseeing",
+                    "Includes: Transportation, Guide"
+                ]
+            },
+            hyderabadSightseeing: {
+                title: "Hyderabad Sightseeing Packages",
+                subtitle: "Hyderabad City Sightseeing Package (Option 1)",
+                description: "Discover the rich heritage and modern attractions of Hyderabad. Visit iconic landmarks like Charminar, Golconda Fort, Hussain Sagar Lake, and experience the vibrant culture of the City of Pearls.",
+                image: "images/charminar.webp",
+                highlights: [
+                    "Charminar & Mecca Masjid",
+                    "Golconda Fort & Sound Show",
+                    "Hussain Sagar Lake & Buddha Statue",
+                    "Salar Jung Museum",
+                    "Laad Bazaar Shopping",
+                    "Birla Mandir",
+                    "Tank Bund Road",
+                    "Local Cuisine Experience"
+                ],
+                details: [
+                    "Duration: 8-10 Hours",
+                    "Coverage: Major City Attractions",
+                    "Best Time: October to March",
+                    "Includes: Transportation, Guide",
+                    "Entry Fees: Additional",
+                    "Lunch: At Local Restaurant"
+                ]
+            }
+        };
+        
+        const translations = {
+            english: {
+                title: "Reddycabs",
+                tagline: "Your Trusted Travel Partner",
+                home: "Home",
+                services: "Services",
+                ourFleet: "Our Fleet",
+                packages: "Packages",
+                about: "About",
+                contact: "Contact",
+                callUsNow: "Call Us Now",
+                heroWelcome: "Welcome to Reddy Cabs Service",
+                heroCarRental: "'Reddy Cabs Service' Car Rental Services",
+                heroCabServices: "\"Reddy Cabs Service\" CABS SERVICES 24X7 Call Now - +91 8106583449",
+                heroDescription: "Hire taxi in Hyderabad at best price. Call now for Book outstation cabs Hyderabad. Make your Journey safe and hassle free with REDDY CABS TAXI",
+                heroTitle: "Explore Hyderabad with Comfort & Style",
+                heroSubtitle: "Professional cab services for city tours, outstation trips, and airport transfers. Safe, reliable, and affordable.",
+                learnMore: "Learn More",
+                weAccept: "We Accept",
+                paymentSubtitle: "Multiple secure payment options for your convenience",
+                googlePay: "Google Pay",
+                phonePe: "PhonePe",
+                amazonPay: "Amazon Pay",
+                upi: "UPI",
+                paytm: "Paytm",
+                cards: "Cards",
+                srisailamTitle: "Best of Srisailam Tour Packages",
+                srisailamSubtitle: "Discover the spiritual journey to Srisailam with our exclusive packages",
+                srisailamTourPackages: "Srisailam Tour Packages",
+                oneDayPackage: "1 Day Hyderabad To Srisailam Tour Package by Cab",
+                twoDayPackage: "2 Days Hyderabad To Srisailam Tour Package by Cab",
+                
+                // All Tour Packages Section
+                allTourPackagesTitle: "All Cab Tour Packages in Hyderabad",
+                allTourPackagesSubtitle: "Explore our comprehensive collection of tour packages for all your travel needs",
+                
+                // Srisailam Tour Package
+                srisailamTourTitle: "Srisailam Tour Packages",
+                srisailamTourSubtitle: "2 Days Hyderabad To Srisailam Tour Package by Cab",
+                srisailamTourDesc: "Experience the divine journey to one of the 12 Jyotirlinga temples. Visit Mallikarjuna Temple, explore ancient caves, and enjoy scenic views of Krishna River.",
+                
+                // Bramarambika Devi Temple
+                bramarambikaTourTitle: "Bramarambika Devi Temple Tour",
+                bramarambikaTourSubtitle: "Spiritual Journey to Divine Mother",
+                bramarambikaTourDesc: "Visit the sacred Bramarambika Devi Temple, one of the 18 Shakti Peethas. Experience divine blessings of Goddess Parvati in her Bramarambika form with comfortable cab service.",
+                
+                // Temple Complex
+                templeComplexTitle: "Temple Complex Tour",
+                templeComplexSubtitle: "Complete Spiritual Experience",
+                templeComplexDesc: "Explore the entire Bramarambika Devi Temple complex with detailed architecture tour, ancient sculptures, and spiritual significance of this divine abode.",
+                
+                // Hourly Cab Packages
+                hourlyCabTitle1: "Hourly Cab Packages",
+                hourlyCabSubtitle1: "8 Hours / 80 Kms Cab Package",
+                hourlyCabDesc1: "Perfect for local sightseeing, shopping, business meetings, or multi-stop trips within Hyderabad. Flexible timing with professional drivers.",
+                hourlyCabTitle2: "Premium Hourly Service",
+                hourlyCabSubtitle2: "8 Hours / 80 Kms Premium Package",
+                hourlyCabDesc2: "Enhanced hourly service with luxury vehicles, complimentary amenities, and priority booking for premium travel experience in Hyderabad.",
+                
+                // Hyderabad Temple Tour Package
+                hyderabadTempleTourTitle: "Hyderabad Temple Tour Packages",
+                hyderabadTempleTourSubtitle: "Dakshin Badrinath Temple + Wargal Saraswati Temple Tour",
+                hyderabadTempleTourDesc: "Explore the sacred Dakshin Badrinath Temple (Southern Badrinath) and the divine Wargal Saraswati Temple. Experience spiritual bliss with our comfortable cab service to these holy destinations around Hyderabad.",
+                
+                // Yadagirigutta Temple Tour Package
+                yadagiriguttaTourTitle: "Yadagirigutta Temple Tour Packages",
+                yadagiriguttaTourSubtitle: "Hyderabad To Yadagirigutta + Swarnagiri Temple Cab Tour",
+                yadagiriguttaTourDesc: "Visit the famous Yadagirigutta Sri Lakshmi Narasimha Swamy Temple and the sacred Swarnagiri Temple. Experience divine blessings with our comfortable cab service to these revered spiritual destinations.",
+                
+                // Dam & Scenic Tour Package
+                damScenicTourTitle: "Dam & Scenic Tour Packages",
+                damScenicTourSubtitle: "Srisailam Dam + Scenic Views Tour",
+                damScenicTourDesc: "Explore the magnificent Srisailam Dam on Krishna River. Enjoy breathtaking scenic views, boating facilities, and visit nearby attractions with our comfortable cab service.",
+                
+                // Hyderabad Sightseeing Package
+                hyderabadSightseeingTitle: "Hyderabad Sightseeing Packages",
+                hyderabadSightseeingSubtitle: "Hyderabad City Sightseeing Package (Option 1)",
+                hyderabadSightseeingDesc: "Discover the rich heritage and modern attractions of Hyderabad. Visit iconic landmarks like Charminar, Golconda Fort, Hussain Sagar Lake, and experience the vibrant culture of the City of Pearls.",
+                
+                // Srisailam Dam Section
+                srisailamDamTitle: "Srisailam Dam - Nature's Marvel",
+                srisailamDamSubtitle: "Experience the magnificent Srisailam Dam on Krishna River with breathtaking views and serene boat rides",
+                srisailamDamHeading: "Discover Srisailam Dam",
+                srisailamDamDescription: "The Srisailam Dam, built across the Krishna River, is one of India's largest hydroelectric projects. Located amidst the scenic Nallamala Hills, it offers spectacular views, boating facilities, and a peaceful retreat from city life. The dam creates a massive reservoir that enhances the natural beauty of the Srisailam region.",
+                bookDamTour: "Book Dam Tour",
+                inquireNow: "Inquire Now",
+                
+                // Services Section
+                ourServices: "Our Services",
+                servicesSubtitle: "Comprehensive cab services for all your travel needs",
+                cityTours: "City Tours",
+                cityToursDesc: "Explore Hyderabad's famous landmarks, historical sites, and cultural attractions with our experienced drivers.",
+                airportTransfer: "Airport Transfer",
+                airportTransferDesc: "Hassle-free airport pickup and drop services. Available 24/7 with professional drivers.",
+                outstationTrips: "Outstation Trips",
+                outstationTripsDesc: "Comfortable intercity travel to popular destinations around Hyderabad and beyond.",
+                bookTour: "Book Tour",
+                bookTransfer: "Book Transfer",
+                bookTrip: "Book Trip",
+                
+                // Fleet Section
+                ourFleetTitle: "Our Fleet",
+                fleetSubtitle: "Choose from our wide range of well-maintained vehicles",
+                sedan: "Sedan",
+                sedanDesc: "Comfortable 4-seater cars perfect for city rides and airport transfers.",
+                suv: "SUV",
+                suvDesc: "Spacious 7-seater SUVs ideal for family trips and group travel.",
+                hatchback: "Hatchback",
+                hatchbackDesc: "Economy cars for budget-friendly local transportation.",
+                luxury: "Luxury",
+                luxuryDesc: "Premium vehicles for special occasions and VIP travel.",
+                book: "Book",
+                
+                // Why Choose Us
+                whyChooseUs: "Why Choose Us?",
+                whyChooseUsSubtitle: "Experience the difference with our premium cab services",
+                safeSecure: "Safe & Secure",
+                safeSecureDesc: "GPS tracking, verified drivers, and 24/7 customer support for your safety.",
+                alwaysOnTime: "Always On Time",
+                alwaysOnTimeDesc: "Punctual service with real-time tracking and professional drivers.",
+                bestPrices: "Best Prices",
+                bestPricesDesc: "Transparent pricing with no hidden charges. Best rates in the city.",
+                support247: "24/7 Support",
+                support247Desc: "Round-the-clock customer service for all your travel needs.",
+                
+                // About Section
+                aboutReddycabs: "About reddycabs",
+                aboutDesc1: "With over 10 years of experience in the transportation industry, reddycabs has been serving thousands of satisfied customers across Hyderabad and beyond. We are committed to providing safe, reliable, and comfortable travel experiences.",
+                aboutDesc2: "Our fleet consists of well-maintained vehicles driven by experienced and courteous drivers who know the city like the back of their hand. Whether you need a quick ride across the city or a comprehensive tour package, we've got you covered.",
+                yearsExperience: "Years Experience",
+                happyCustomers: "Happy Customers",
+                vehicles: "Vehicles",
+                service: "Service",
+                
+                // Tour Packages Section
+                tourPackagesTitle: "Tour Packages",
+                tourPackagesSubtitle: "Pre-designed packages for popular destinations",
+                
+                // Hyderabad City Tour
+                hyderabadCityTourTitle: "Hyderabad City Tour",
+                fullDayHyderabadTour: "Full Day Hyderabad Tour",
+                charminarLaadBazaar: "Charminar & Laad Bazaar",
+                golcondaFort: "Golconda Fort",
+                qutbShahiTombs: "Qutb Shahi Tombs",
+                hussainSagarLake: "Hussain Sagar Lake",
+                birlaMandir: "Birla Mandir",
+                
+                // Ramoji Film City
+                ramojiFilmCityTitle: "Ramoji Film City",
+                filmCityTourPackage: "Film City Tour Package",
+                ramojiFilmCityEntry: "Ramoji Film City Entry",
+                filmSetsStudios: "Film Sets & Studios",
+                adventureSports: "Adventure Sports",
+                birdPark: "Bird Park",
+                roundTripTransfer: "Round Trip Transfer",
+                
+                // Why Choose Us (already exists, just adding missing subtitle)
+                whyChooseUsSubtitle: "Experience the difference with our premium cab services",
+                
+                // Working Hours
+                workingHoursText: "24/7 Service Available",
+                
+                // Contact Section
+                contactUs: "Contact Us",
+                contactSubtitle: "Get in touch for bookings and inquiries",
+                sendMessage: "Send us a Message",
+                name: "Name",
+                phone: "Phone",
+                email: "Email",
+                serviceRequired: "Service Required",
+                message: "Message",
+                sendMessageBtn: "Send Message",
+                callUs: "Call Us",
+                emailUs: "Email Us",
+                visitUs: "Visit Us",
+                workingHours: "Working Hours",
+                followUs: "Follow Us",
+                
+                bookNow: "Book Now",
+                languageText: "తెలుగు",
+                
+                // Footer translations
+                footerCompanyName: "reddycabs",
+                footerDescription: "Your trusted travel partner in Hyderabad. Safe, reliable, and comfortable cab services for all your transportation needs.",
+                footerQuickLinks: "Quick Links",
+                footerOurServices: "Our Services",
+                footerAirportTransfer: "Airport Transfer",
+                footerCityTours: "City Tours",
+                footerOutstationTrips: "Outstation Trips",
+                footerWeddingCars: "Wedding Cars",
+                footerCorporateTravel: "Corporate Travel",
+                footer247Service: "24/7 Service",
+                footerContactInfo: "Contact Info",
+                footerAddress: "Alkapur Twp, Manikonda, Hyderabad, Telangana 500089",
+                footerCopyright: "&copy; 2024 reddycabs. All rights reserved. | Privacy Policy | Terms & Conditions",
+                
+                // New translation keys for previously untranslated content
+                tirupatiShirdi: "Tirupati & Shirdi",
+                bangaloreChennai: "Bangalore & Chennai",
+                goaMumbai: "Goa & Mumbai",
+                flexiblePackages: "Flexible Packages",
+                distanceFromHyderabad: "Distance from Hyderabad",
+                distanceFromHyderabadDesc: "230 kilometers - approximately 4-5 hours comfortable drive from Hyderabad",
+                photographySpots: "Photography Spots",
+                photographySpotsDesc: "Capture breathtaking sunrise and sunset views over the Krishna River",
+                wildlifeSanctuary: "Wildlife Sanctuary",
+                wildlifeSanctuaryDesc: "Explore the nearby Srisailam Wildlife Sanctuary and forest areas",
+                damHeight: "Dam Height",
+                damHeightDesc: "145 meters tall - one of India's tallest masonry dams with impressive engineering",
+                
+                // Hyderabad City Attractions Section
+                hyderabadAttractionsTitle: "Top Hyderabad City Attractions",
+                hyderabadAttractionsSubtitle: "Explore the historical and cultural landmarks of the City of Pearls",
+                golcondaFort: "Golconda Fort",
+                golcondaFortDesc: "Magnificent 13th-century fortress known for its acoustic marvels, royal tombs, and panoramic city views. A UNESCO World Heritage Site showcase.",
+                zooPark: "Zoo Park",
+                zooParkDesc: "Nehru Zoological Park - one of India's largest zoos featuring diverse wildlife including tigers, lions, elephants, and exotic birds in natural habitats.",
+                charminar: "Charminar",
+                charminarDesc: "Hyderabad's iconic symbol built in 1591, featuring stunning Indo-Islamic architecture. Explore the bustling bazaars and famous Laad Bazaar nearby.",
+                salarJungMuseum: "Salar Jung Museum",
+                salarJungMuseumDesc: "World's largest one-man collection featuring artifacts from around the globe. Famous for the Veiled Rebecca sculpture and musical clock.",
+                birlaMandir: "Birla Mandir",
+                birlaMandirDesc: "Beautiful white marble temple dedicated to Lord Venkateswara, offering spectacular city views from Naubat Pahad hilltop. Peaceful spiritual experience.",
+                birlaMuseum: "Birla Museum",
+                birlaMuseumDesc: "Interactive science and technology museum with planetarium shows. Perfect for families with children to explore astronomy and scientific wonders.",
+                duration: "Duration",
+                cityTourPackage: "Complete City Tour Package",
+                cityTourPackageDesc: "Visit all these amazing attractions in a single day with our comprehensive Hyderabad city tour package. Comfortable cab, professional driver, and flexible timing.",
+                bookFullTour: "Book Full City Tour",
+                customizePackage: "Customize Package"
+            },
+            telugu: {
+                title: "రెడ్డీక్యాబ్స్",
+                tagline: "మీ నమ్మకమైన ప్రయాణ భాగస్వామి",
+                home: "హోమ్",
+                services: "సేవలు",
+                ourFleet: "మా వాహనాలు",
+                packages: "ప్యాకేజీలు",
+                about: "మా గురించి",
+                contact: "సంప్రదింపులు",
+                callUsNow: "ఇప్పుడే కాల్ చేయండి",
+                heroWelcome: "రెడ్డీ క్యాబ్స్ సేవకు స్వాగతం",
+                heroCarRental: "'రెడ్డీ క్యాబ్స్ సేవ' కార్ రెంటల్ సేవలు",
+                heroCabServices: "\"రెడ్డీ క్యాబ్స్ సేవ\" క్యాబ్ సేవలు 24X7 ఇప్పుడే కాల్ చేయండి - +91 8106583449",
+                heroDescription: "హైదరాబాద్‌లో అత్యుత్తమ ధరకు టాక్సీని అద్దెకు తీసుకోండి. అవుట్‌స్టేషన్ క్యాబ్‌లను బుక్ చేయడానికి ఇప్పుడే కాల్ చేయండి. రెడ్డీ క్యాబ్స్ టాక్సీతో మీ ప్రయాణాన్ని సురక్షితంగా మరియు ఇబ్బంది లేకుండా చేయండి",
+                heroTitle: "హైదరాబాద్‌ను సౌకర్యం మరియు శైలితో అన్వేషించండి",
+                heroSubtitle: "నగర పర్యటనలు, అవుట్‌స్టేషన్ ట్రిప్‌లు మరియు ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్‌ల కోసం వృత్తిపరమైన క్యాబ్ సేవలు. సురక్షితమైన, నమ్మకమైన మరియు సరసమైన.",
+                learnMore: "మరింత తెలుసుకోండి",
+                weAccept: "మేము అంగీకరిస్తాము",
+                paymentSubtitle: "మీ సౌకర్యం కోసం బహుళ సురక్షిత చెల్లింపు ఎంపికలు",
+                googlePay: "గూగుల్ పే",
+                phonePe: "ఫోన్‌పే",
+                amazonPay: "అమెజాన్ పే",
+                upi: "యూపీఐ",
+                paytm: "పేటీఎం",
+                cards: "కార్డులు",
+                srisailamTitle: "శ్రీశైలం టూర్ ప్యాకేజీల ఉత్తమమైనవి",
+                srisailamSubtitle: "మా ప్రత్యేక ప్యాకేజీలతో శ్రీశైలానికి ఆధ్యాత్మిక యాత్రను కనుగొనండి",
+                srisailamTourPackages: "శ్రీశైలం టూర్ ప్యాకేజీలు",
+                oneDayPackage: "క్యాబ్ ద్వారా 1 రోజు హైదరాబాద్ నుండి శ్రీశైలం టూర్ ప్యాకేజీ",
+                twoDayPackage: "క్యాబ్ ద్వారా 2 రోజుల హైదరాబాద్ నుండి శ్రీశైలం టూర్ ప్యాకేజీ",
+                
+                // All Tour Packages Section
+                allTourPackagesTitle: "హైదరాబాద్‌లో అన్ని క్యాబ్ టూర్ ప్యాకేజీలు",
+                allTourPackagesSubtitle: "మీ అన్ని ప్రయాణ అవసరాల కోసం మా సమగ్ర టూర్ ప్యాకేజీల సేకరణను అన్వేషించండి",
+                
+                // Srisailam Tour Package
+                srisailamTourTitle: "శ్రీశైలం టూర్ ప్యాకేజీలు",
+                srisailamTourSubtitle: "క్యాబ్ ద్వారా 2 రోజుల హైదరాబాద్ నుండి శ్రీశైలం టూర్ ప్యాకేజీ",
+                srisailamTourDesc: "12 జ్యోతిర్లింగాలలో ఒకటైన దివ్య యాత్రను అనుభవించండి. మల్లికార్జున దేవాలయాన్ని సందర్శించండి, పురాతన గుహలను అన్వేషించండి మరియు కృష్ణా నది యొక్క సుందర దృశ్యాలను ఆస్వాదించండి.",
+                
+                // Bramarambika Devi Temple
+                bramarambikaTourTitle: "బ్రహ్మరాంబిక దేవి దేవాలయ టూర్",
+                bramarambikaTourSubtitle: "దివ్య తల్లికి ఆధ్యాత్మిక యాత్ర",
+                bramarambikaTourDesc: "18 శక్తిపీఠాలలో ఒకటైన పవిత్ర బ్రహ్మరాంబిక దేవి దేవాలయాన్ని సందర్శించండి. సౌకర్యవంతమైన క్యాబ్ సేవతో బ్రహ్మరాంబిక రూపంలో దేవి పార్వతి యొక్క దివ్య దీవెనలను అనుభవించండి.",
+                
+                // Temple Complex
+                templeComplexTitle: "దేవాలయ కాంప్లెక్స్ టూర్",
+                templeComplexSubtitle: "సంపూర్ణ ఆధ్యాత్మిక అనుభవం",
+                templeComplexDesc: "వివరణాత్మక వాస్తుశిల్పం టూర్, పురాతన శిల్పాలు మరియు ఈ దివ్య నివాసం యొక్క ఆధ్యాత్మిక ప్రాముఖ్యతతో మొత్తం బ్రహ్మరాంబిక దేవి దేవాలయ కాంప్లెక్స్‌ను అన్వేషించండి.",
+                
+                // Hourly Cab Packages
+                hourlyCabTitle1: "గంటవారీ క్యాబ్ ప్యాకేజీలు",
+                hourlyCabSubtitle1: "8 గంటలు / 80 కిలోమీటర్లు క్యాబ్ ప్యాకేజీ",
+                hourlyCabDesc1: "హైదరాబాద్‌లో స్థానిక సందర్శనలు, షాపింగ్, వ్యాపార సమావేశాలు లేదా బహుళ స్టాప్ ట్రిప్‌లకు పరిపూర్ణం. వృత్తిపరమైన డ్రైవర్లతో సౌకర్యవంతమైన సమయం.",
+                hourlyCabTitle2: "ప్రీమియం గంటవారీ సేవ",
+                hourlyCabSubtitle2: "8 గంటలు / 80 కిలోమీటర్లు ప్రీమియం ప్యాకేజీ",
+                hourlyCabDesc2: "లగ్జరీ వాహనాలు, ఉచిత సౌకర్యాలు మరియు హైదరాబాద్‌లో ప్రీమియం ప్రయాణ అనుభవం కోసం ప్రాధాన్యత బుకింగ్‌తో మెరుగైన గంటవారీ సేవ.",
+                
+                // Hyderabad Temple Tour Package
+                hyderabadTempleTourTitle: "హైదరాబాద్ దేవాలయ టూర్ ప్యాకేజీలు",
+                hyderabadTempleTourSubtitle: "దక్షిణ బద్రీనాథ దేవాలయం + వర్గల్ సరస్వతి దేవాలయ టూర్",
+                hyderabadTempleTourDesc: "పవిత్ర దక్షిణ బద్రీనాథ దేవాలయం (దక్షిణ బద్రీనాథ) మరియు దివ్య వర్గల్ సరస్వతి దేవాలయాన్ని అన్వేషించండి. హైదరాబాద్ చుట్టూ ఉన్న ఈ పవిత్ర గమ్యస్థానాలకు మా సౌకర్యవంతమైన క్యాబ్ సేవతో ఆధ్యాత్మిక ఆనందాన్ని అనుభవించండి.",
+                
+                // Yadagirigutta Temple Tour Package
+                yadagiriguttaTourTitle: "యాదాద్రిగుట్ట దేవాలయ టూర్ ప్యాకేజీలు",
+                yadagiriguttaTourSubtitle: "హైదరాబాద్ నుండి యాదాద్రిగుట్ట + స్వర్ణగిరి దేవాలయ క్యాబ్ టూర్",
+                yadagiriguttaTourDesc: "ప్రసిద్ధ యాదాద్రిగుట్ట శ్రీ లక్ష్మీ నరసింహ స్వామి దేవాలయం మరియు పవిత్ర స్వర్ణగిరి దేవాలయాన్ని సందర్శించండి. ఈ గౌరవనీయ ఆధ్యాత్మిక గమ్యస్థానాలకు మా సౌకర్యవంతమైన క్యాబ్ సేవతో దివ్య దీవెనలను అనుభవించండి.",
+                
+                // Dam & Scenic Tour Package
+                damScenicTourTitle: "ఆనకట్ట & దృశ్య టూర్ ప్యాకేజీలు",
+                damScenicTourSubtitle: "శ్రీశైలం ఆనకట్ట + దృశ్య వీక్షణలు టూర్",
+                damScenicTourDesc: "కృష్ణా నదిపై అద్భుతమైన శ్రీశైలం ఆనకట్టను అన్వేషించండి. మా సౌకర్యవంతమైన క్యాబ్ సేవతో ఉత్కంఠభరితమైన దృశ్య వీక్షణలు, బోటింగ్ సౌకర్యాలు మరియు సమీప ఆకర్షణలను ఆస్వాదించండి.",
+                
+                // Hyderabad Sightseeing Package
+                hyderabadSightseeingTitle: "హైదరాబాద్ సందర్శన ప్యాకేజీలు",
+                hyderabadSightseeingSubtitle: "హైదరాబాద్ నగర సందర్శన ప్యాకేజీ (ఎంపిక 1)",
+                hyderabadSightseeingDesc: "హైదరాబాద్ యొక్క గొప్ప వారసత్వం మరియు ఆధునిక ఆకర్షణలను కనుగొనండి. చార్మినార్, గోల్కొండ కోట, హుస్సేన్ సాగర్ సరస్సు వంటి ప్రసిద్ధ ల్యాండ్‌మార్క్‌లను సందర్శించండి మరియు ముత్యాల నగరం యొక్క సజీవ సంస్కృతిని అనుభవించండి.",
+                
+                // Srisailam Dam Section
+                srisailamDamTitle: "శ్రీశైలం ఆనకట్ట - ప్రకృతి యొక్క అద్భుతం",
+                srisailamDamSubtitle: "కృష్ణా నదిపై అద్భుతమైన శ్రీశైలం ఆనకట్టను ఉత్కంఠభరితమైన దృశ్యాలు మరియు ప్రశాంతమైన బోట్ రైడ్‌లతో అనుభవించండి",
+                srisailamDamHeading: "శ్రీశైలం ఆనకట్టను కనుగొనండి",
+                srisailamDamDescription: "కృష్ణా నదికి అడ్డంగా నిర్మించిన శ్రీశైలం ఆనకట్ట భారతదేశంలోని అతిపెద్ద జలవిద్యుత్ ప్రాజెక్టులలో ఒకటి. దృశ్యమైన నల్లమల కొండల మధ్య ఉన్న ఇది అద్భుతమైన దృశ్యాలు, బోటింగ్ సౌకర్యాలు మరియు నగర జీవితం నుండి ప్రశాంతమైన విశ్రాంతిని అందిస్తుంది. ఈ ఆనకట్ట శ్రీశైలం ప్రాంతం యొక్క సహజ అందాన్ని మెరుగుపరిచే భారీ రిజర్వాయర్‌ను సృష్టిస్తుంది.",
+                bookDamTour: "డ్యామ్ టూర్ బుక్ చేయండి",
+                inquireNow: "ఇప్పుడే విచారించండి",
+                
+                // Services Section
+                ourServices: "మా సేవలు",
+                servicesSubtitle: "మీ అన్ని ప్రయాణ అవసరాల కోసం సమగ్ర క్యాబ్ సేవలు",
+                cityTours: "నగర పర్యటనలు",
+                cityToursDesc: "మా అనుభవజ్ఞులైన డ్రైవర్లతో హైదరాబాద్ యొక్క ప్రసిద్ధ ప్రదేశాలు, చారిత్రక ప్రదేశాలు మరియు సాంస్కృతిక ఆకర్షణలను అన్వేషించండి.",
+                airportTransfer: "ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్",
+                airportTransferDesc: "ఇబ్బంది లేని ఎయిర్‌పోర్ట్ పికప్ మరియు డ్రాప్ సేవలు. వృత్తిపరమైన డ్రైవర్లతో 24/7 అందుబాటులో.",
+                outstationTrips: "అవుట్‌స్టేషన్ ట్రిప్‌లు",
+                outstationTripsDesc: "హైదరాబాద్ చుట్టూ మరియు అంతకు మించిన ప్రసిద్ధ గమ్యస్థానాలకు సౌకర్యవంతమైన అంతర్నగర ప్రయాణం.",
+                bookTour: "టూర్ బుక్ చేయండి",
+                bookTransfer: "ట్రాన్స్‌ఫర్ బుక్ చేయండి",
+                bookTrip: "ట్రిప్ బుక్ చేయండి",
+                
+                // Fleet Section
+                ourFleetTitle: "మా వాహనాలు",
+                fleetSubtitle: "మా విస్తృత శ్రేణి బాగా నిర్వహించబడిన వాహనాల నుండి ఎంచుకోండి",
+                sedan: "సెడాన్",
+                sedanDesc: "నగర రైడ్‌లు మరియు ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్‌లకు పరిపూర్ణమైన సౌకర్యవంతమైన 4-సీట్ కార్లు.",
+                suv: "ఎస్‌యూవీ",
+                suvDesc: "కుటుంబ ట్రిప్‌లు మరియు గ్రూప్ ప్రయాణాలకు అనువైన విశాలమైన 7-సీట్ ఎస్‌యూవీలు.",
+                hatchback: "హ్యాచ్‌బ్యాక్",
+                hatchbackDesc: "బడ్జెట్-స్నేహపూర్వక స్థానిక రవాణా కోసం ఆర్థిక కార్లు.",
+                luxury: "లగ్జరీ",
+                luxuryDesc: "ప్రత్యేక సందర్భాలు మరియు విఐపి ప్రయాణం కోసం ప్రీమియం వాహనాలు.",
+                book: "బుక్ చేయండి",
+                
+                // Why Choose Us
+                whyChooseUs: "మమ్మల్ని ఎందుకు ఎంచుకోవాలి?",
+                whyChooseUsSubtitle: "మా ప్రీమియం క్యాబ్ సేవలతో వ్యత్యాసాన్ని అనుభవించండి",
+                safeSecure: "సురక్షితం మరియు భద్రం",
+                safeSecureDesc: "మీ భద్రత కోసం GPS ట్రాకింగ్, ధృవీకరించబడిన డ్రైవర్లు మరియు 24/7 కస్టమర్ సపోర్ట్.",
+                alwaysOnTime: "ఎల్లప్పుడూ సమయానికి",
+                alwaysOnTimeDesc: "రియల్-టైమ్ ట్రాకింగ్ మరియు వృత్తిపరమైన డ్రైవర్లతో సమయపాలన సేవ.",
+                bestPrices: "ఉత్తమ ధరలు",
+                bestPricesDesc: "దాచిన ఛార్జీలు లేకుండా పారదర్శక ప్రైసింగ్. నగరంలో ఉత్తమ రేట్లు.",
+                support247: "24/7 సపోర్ట్",
+                support247Desc: "మీ అన్ని ప్రయాణ అవసరాల కోసం గుండ్రంగా గడియారపు కస్టమర్ సేవ.",
+                
+                // About Section
+                aboutReddycabs: "రెడ్డీక్యాబ్స్ గురించి",
+                aboutDesc1: "రవాణా పరిశ్రమలో 10 సంవత్సరాలకు మించిన అనుభవంతో, రెడ్డీక్యాబ్స్ హైదరాబాద్ మరియు అంతకు మించి వేలాది సంతృప్త కస్టమర్లకు సేవలు అందిస్తోంది. మేము సురక్షితమైన, నమ్మకమైన మరియు సౌకర్యవంతమైన ప్రయాణ అనుభవాలను అందించడానికి కట్టుబడి ఉన్నాము.",
+                aboutDesc2: "మా ఫ్లీట్‌లో నగరాన్ని వారి చేతి వెనుకలా తెలిసిన అనుభవజ్ఞులు మరియు మర్యాదపూర్వక డ్రైవర్లు నడిపే బాగా నిర్వహించబడిన వాహనాలు ఉన్నాయి. మీకు నగరం అంతటా త్వరిత రైడ్ అవసరం లేదా సమగ్ర టూర్ ప్యాకేజీ అవసరం, మేము మిమ్మల్ని కవర్ చేసాము.",
+                yearsExperience: "సంవత్సరాల అనుభవం",
+                happyCustomers: "సంతృప్త కస్టమర్లు",
+                vehicles: "వాహనాలు",
+                service: "సేవ",
+                
+                // Tour Packages Section
+                tourPackagesTitle: "టూర్ ప్యాకేజీలు",
+                tourPackagesSubtitle: "ప్రసిద్ధ గమ్యస్థానాల కోసం ముందుగా రూపొందించిన ప్యాకేజీలు",
+                
+                // Hyderabad City Tour
+                hyderabadCityTourTitle: "హైదరాబాద్ నగర పర్యటన",
+                fullDayHyderabadTour: "పూర్తి రోజు హైదరాబాద్ పర్యటన",
+                charminarLaadBazaar: "చార్మినార్ & లాడ్ బజార్",
+                golcondaFort: "గోల్కొండ కోట",
+                qutbShahiTombs: "కుతుబ్ షాహీ సమాధులు",
+                hussainSagarLake: "హుస్సేన్ సాగర్ సరస్సు",
+                birlaMandir: "బిర్లా మందిర్",
+                
+                // Ramoji Film City
+                ramojiFilmCityTitle: "రామోజీ ఫిల్మ్ సిటీ",
+                filmCityTourPackage: "ఫిల్మ్ సిటీ టూర్ ప్యాకేజీ",
+                ramojiFilmCityEntry: "రామోజీ ఫిల్మ్ సిటీ ప్రవేశం",
+                filmSetsStudios: "ఫిల్మ్ సెట్లు & స్టూడియోలు",
+                adventureSports: "అడ్వెంచర్ స్పోర్ట్స్",
+                birdPark: "పక్షుల ఉద్యానవనం",
+                roundTripTransfer: "రౌండ్ ట్రిప్ ట్రాన్స్‌ఫర్",
+                
+                // Why Choose Us (already exists, just adding missing subtitle)
+                whyChooseUsSubtitle: "మా ప్రీమియం క్యాబ్ సేవలతో వ్యత్యాసాన్ని అనుభవించండి",
+                
+                // Working Hours
+                workingHoursText: "24/7 సేవ అందుబాటులో",
+                
+                // Contact Section
+                contactUs: "మాతో సంప్రదించండి",
+                contactSubtitle: "బుకింగ్‌లు మరియు విచారణల కోసం మాతో సంప్రదించండి",
+                sendMessage: "మాకు సందేశం పంపండి",
+                name: "పేరు",
+                phone: "ఫోన్",
+                email: "ఇమెయిల్",
+                serviceRequired: "అవసరమైన సేవ",
+                message: "సందేశం",
+                sendMessageBtn: "సందేశం పంపండి",
+                callUs: "మాకు కాల్ చేయండి",
+                emailUs: "మాకు ఇమెయిల్ చేయండి",
+                visitUs: "మమ్మల్ని సందర్శించండి",
+                workingHours: "పని గంటలు",
+                followUs: "మమ్మల్ని అనుసరించండి",
+                
+                bookNow: "ఇప్పుడే బుక్ చేయండి",
+                languageText: "English",
+                
+                // Footer translations
+                footerCompanyName: "రెడ్డీక్యాబ్స్",
+                footerDescription: "హైదరాబాద్‌లో మీ నమ్మకమైన ప్రయాణ భాగస్వామి. మీ అన్ని రవాణా అవసరాలకు సురక్షితమైన, నమ్మకమైన మరియు సౌకర్యవంతమైన క్యాబ్ సేవలు.",
+                footerQuickLinks: "త్వరిత లింక్‌లు",
+                footerOurServices: "మా సేవలు",
+                footerAirportTransfer: "ఎయిర్‌పోర్ట్ ట్రాన్స్‌ఫర్",
+                footerCityTours: "నగర పర్యటనలు",
+                footerOutstationTrips: "అవుట్‌స్టేషన్ ట్రిప్‌లు",
+                footerWeddingCars: "వివాహ కార్లు",
+                footerCorporateTravel: "కార్పొరేట్ ప్రయాణం",
+                footer247Service: "24/7 సేవ",
+                footerContactInfo: "సంప్రదింపు సమాచారం",
+                footerAddress: "అల్కాపూర్ టౌన్‌షిప్, మణికొండ, హైదరాబాద్, తెలంగాణ 500089",
+                footerCopyright: "&copy; 2024 రెడ్డీక్యాబ్స్. అన్ని హక్కులు రక్షించబడ్డాయి. | గోప్యతా విధానం | నియమాలు & షరతులు",
+                
+                // New Telugu translation keys for previously untranslated content
+                tirupatiShirdi: "తిరుపతి & షిర్డీ",
+                bangaloreChennai: "బెంగళూరు & చెన్నై",
+                goaMumbai: "గోవా & ముంబై",
+                flexiblePackages: "ఫ్లెక్సిబుల్ ప్యాకేజీలు",
+                distanceFromHyderabad: "హైదరాబాద్ నుండి దూరం",
+                distanceFromHyderabadDesc: "230 కిలోమీటర్లు - హైదరాబాద్ నుండి సుమారు 4-5 గంటల సౌకర్యవంతమైన ప్రయాణం",
+                photographySpots: "ఫోటోగ్రఫీ స్పాట్లు",
+                photographySpotsDesc: "కృష్ణా నదిపై అద్భుతమైన సూర్యోదయం మరియు సూర్యాస్తమయ దృశ్యాలను చిత్రీకరించండి",
+                wildlifeSanctuary: "వన్యప్రాణుల అభయారణ్యం",
+                wildlifeSanctuaryDesc: "సమీపంలోని శ్రీశైలం వన్యప్రాణుల అభయారణ్యం మరియు అటవీ ప్రాంతాలను అన్వేషించండి",
+                damHeight: "ఆనకట్ట ఎత్తు",
+                damHeightDesc: "145 మీటర్లు ఎత్తు - అద్భుతమైన ఇంజనీరింగ్‌తో భారతదేశంలోని అత్యంత ఎత్తైన రాతి ఆనకట్టలలో ఒకటి",
+                
+                // Hyderabad City Attractions Section Telugu
+                hyderabadAttractionsTitle: "హైదరాబాద్ నగర ప్రధాన ఆకర్షణలు",
+                hyderabadAttractionsSubtitle: "ముత్యాల నగరం యొక్క చారిత్రక మరియు సాంస్కృతిక స్థలాలను అన్వేషించండి",
+                golcondaFort: "గోల్కొండ కోట",
+                golcondaFortDesc: "13వ శతాబ్దపు అద్భుతమైన కోట, శబ్ద అద్భుతాలు, రాజ సమాధులు మరియు నగర వీక్షణలకు ప్రసిద్ధం. యునెస్కో వరల్డ్ హెరిటేజ్ సైట్ ప్రదర్శన.",
+                zooPark: "జూ పార్క్",
+                zooParkDesc: "నెహ్రూ జూలాజికల్ పార్క్ - పులులు, సింహాలు, ఏనుగులు మరియు అన్యదేశ పక్షులతో సహిత విభిన్న వన్యప్రాణులను కలిగిన భారతదేశంలోని అతిపెద్ద జూలలో ఒకటి.",
+                charminar: "చార్మినార్",
+                charminarDesc: "1591లో నిర్మించిన హైదరాబాద్ యొక్క చిహ్న స్మారకం, అద్భుతమైన ఇండో-ఇస్లామిక్ వాస్తుశిల్పాన్ని కలిగి ఉంది. దగ్గరలోని సందడిగా ఉండే బజార్లు మరియు ప్రసిద్ధ లాడ్ బజార్‌ను అన్వేషించండి.",
+                salarJungMuseum: "సలార్ జంగ్ మ్యూజియం",
+                salarJungMuseumDesc: "ప్రపంచవ్యాప్త కళాఖండాలను కలిగిన ప్రపంచంలోని అతిపెద్ద వ్యక్తిగత సేకరణ. వీల్డ్ రెబెక్కా శిల్పం మరియు సంగీత గడియారానికి ప్రసిద్ధం.",
+                birlaMandir: "బిర్లా మందిర్",
+                birlaMandirDesc: "శ్రీ వెంకటేశ్వర స్వామి వారికి అంకితమైన అందమైన తెల్ల పాలరాయి దేవాలయం, నౌబత్ పహాడ్ కొండపై నుండి అద్భుతమైన నగర దృశ్యాలను అందిస్తుంది. శాంతియుత ఆధ్యాత్మిక అనుభవం.",
+                birlaMuseum: "బిర్లా మ్యూజియం",
+                birlaMuseumDesc: "ప్లానిటేరియం ప్రదర్శనలతో సహా ఇంటరాక్టివ్ సైన్స్ మరియు టెక్నాలజీ మ్యూజియం. పిల్లలతో ఉన్న కుటుంబాలకు ఖగోళ శాస్త్రం మరియు శాస్త్రీయ అద్భుతాలను అన్వేషించడానికి అనువైనది.",
+                duration: "వ్యవధి",
+                cityTourPackage: "పూర్తి నగర పర్యటన ప్యాకేజీ",
+                cityTourPackageDesc: "మా సమగ్ర హైదరాబాద్ నగర పర్యటన ప్యాకేజీతో ఈ అద్భుతమైన ఆకర్షణలన్నింటినీ ఒకే రోజులో సందర్శించండి. సౌకర్యవంతమైన క్యాబ్, వృత్తిపరమైన డ్రైవర్ మరియు ఫ్లెక్సిబుల్ టైమింగ్.",
+                bookFullTour: "పూర్తి నగర పర్యటనను బుక్ చేయండి",
+                customizePackage: "ప్యాకేజీని అనుకూలీకరించండి"
+            }
+        };
+        
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'english' ? 'telugu' : 'english';
+            updateContent();
+            console.log('Language toggled to:', currentLanguage);
+        }
+        
+        function updateContent() {
+            const lang = translations[currentLanguage];
+            
+            // Update page title
+            if (lang.title) {
+                document.title = lang.title;
+            }
+            
+            // Update header content with safety checks
+            const mainTitle = document.querySelector('h1');
+            if (mainTitle) {
+                mainTitle.textContent = currentLanguage === 'english' ? 'Reddycabs' : 'రెడ్డీక్యాబ్స్';
+                const taglineElement = mainTitle.nextElementSibling;
+                if (taglineElement && lang.tagline) {
+                    taglineElement.textContent = lang.tagline;
+                }
+            }
+            
+            // Universal translation update using data-translate attributes
+            const elementsWithTranslation = document.querySelectorAll('[data-translate]');
+            elementsWithTranslation.forEach(element => {
+                const translationKey = element.getAttribute('data-translate');
+                if (lang[translationKey]) {
+                    // For input placeholders
+                    if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                        element.placeholder = lang[translationKey];
+                    }
+                    // For other elements, update text content
+                    else {
+                        element.textContent = lang[translationKey];
+                    }
+                }
+            });
+            
+            // Update specific elements that may not have data-translate attributes
+            // Update hero section with safety checks
+            const heroTitle = document.getElementById('heroTitle');
+            if (heroTitle && lang.heroTitle) {
+                heroTitle.textContent = lang.heroTitle;
+            }
+            
+            const heroSubtitle = document.getElementById('heroSubtitle');
+            if (heroSubtitle && lang.heroSubtitle) {
+                heroSubtitle.textContent = lang.heroSubtitle;
+            }
+            
+            const learnMoreBtn = document.getElementById('learnMoreBtn');
+            if (learnMoreBtn && lang.learnMore) {
+                learnMoreBtn.textContent = lang.learnMore;
+            }
+            
+            // Update payment section with safety checks
+            const paymentTitle = document.getElementById('paymentTitle');
+            if (paymentTitle && lang.weAccept) {
+                paymentTitle.textContent = lang.weAccept;
+            }
+            
+            const paymentSubtitle = document.getElementById('paymentSubtitle');
+            if (paymentSubtitle && lang.paymentSubtitle) {
+                paymentSubtitle.textContent = lang.paymentSubtitle;
+            }
+            
+            // Update All Tour Packages section
+            const allTourPackagesTitle = document.getElementById('allTourPackagesTitle');
+            if (allTourPackagesTitle && lang.allTourPackagesTitle) {
+                allTourPackagesTitle.textContent = lang.allTourPackagesTitle;
+            }
+            
+            const allTourPackagesSubtitle = document.getElementById('allTourPackagesSubtitle');
+            if (allTourPackagesSubtitle && lang.allTourPackagesSubtitle) {
+                allTourPackagesSubtitle.textContent = lang.allTourPackagesSubtitle;
+            }
+            
+            // Update individual tour packages
+            const packageElements = [
+                'srisailamTourTitle', 'srisailamTourSubtitle', 'srisailamTourDesc',
+                'bramarambikaTourTitle', 'bramarambikaTourSubtitle', 'bramarambikaTourDesc',
+                'templeComplexTitle', 'templeComplexSubtitle', 'templeComplexDesc',
+                'hourlyCabTitle1', 'hourlyCabSubtitle1', 'hourlyCabDesc1',
+                'hourlyCabTitle2', 'hourlyCabSubtitle2', 'hourlyCabDesc2',
+                'hyderabadTempleTourTitle', 'hyderabadTempleTourSubtitle', 'hyderabadTempleTourDesc',
+                'yadagiriguttaTourTitle', 'yadagiriguttaTourSubtitle', 'yadagiriguttaTourDesc',
+                'damScenicTourTitle', 'damScenicTourSubtitle', 'damScenicTourDesc',
+                'hyderabadSightseeingTitle', 'hyderabadSightseeingSubtitle', 'hyderabadSightseeingDesc',
+                'srisailamDamTitle', 'srisailamDamSubtitle', 'srisailamDamHeading', 'srisailamDamDescription'
+            ];
+            
+            packageElements.forEach(elementId => {
+                const element = document.getElementById(elementId);
+                if (element && lang[elementId]) {
+                    element.textContent = lang[elementId];
+                }
+            });
+            
+            // Update Tour Packages section manually as backup
+            const tourPackagesElements = document.querySelectorAll('[data-translate="tourPackagesTitle"]');
+            tourPackagesElements.forEach(element => {
+                if (lang.tourPackagesTitle) {
+                    element.textContent = lang.tourPackagesTitle;
+                }
+            });
+            
+            const tourPackagesSubtitleElements = document.querySelectorAll('[data-translate="tourPackagesSubtitle"]');
+            tourPackagesSubtitleElements.forEach(element => {
+                if (lang.tourPackagesSubtitle) {
+                    element.textContent = lang.tourPackagesSubtitle;
+                }
+            });
+            
+            // Update Srisailam section with safety checks
+            const srisailamTitle = document.getElementById('srisailamTitle');
+            if (srisailamTitle && lang.srisailamTitle) {
+                srisailamTitle.textContent = lang.srisailamTitle;
+            }
+            
+            const srisailamSubtitle = document.getElementById('srisailamSubtitle');
+            if (srisailamSubtitle && lang.srisailamSubtitle) {
+                srisailamSubtitle.textContent = lang.srisailamSubtitle;
+            }
+            
+            // Update package titles with safety checks
+            const oneDayPackage = document.getElementById('oneDayPackage');
+            if (oneDayPackage && lang.oneDayPackage) {
+                oneDayPackage.textContent = lang.oneDayPackage;
+            }
+            
+            const twoDayPackage = document.getElementById('twoDayPackage');
+            if (twoDayPackage && lang.twoDayPackage) {
+                twoDayPackage.textContent = lang.twoDayPackage;
+            }
+            
+            // Update book now buttons with safety checks
+            if (lang.bookNow) {
+                const bookButtons = document.querySelectorAll('span[data-translate="bookNow"]');
+                bookButtons.forEach(button => {
+                    button.textContent = lang.bookNow;
+                });
+                
+                // Fallback for any remaining book buttons
+                const allBookButtons = document.querySelectorAll('a[href="tel:+918106583449"] span');
+                allBookButtons.forEach(button => {
+                    if (button.textContent.trim() === 'Book Now' || button.textContent.trim() === 'ఇప్పుడే బుక్ చేయండి') {
+                        button.textContent = lang.bookNow;
+                    }
+                });
+            }
+            
+            // Update language button text with safety checks and error prevention
+            if (lang.languageText) {
+                const languageText = document.getElementById('languageText');
+                if (languageText) {
+                    languageText.textContent = lang.languageText;
+                }
+                
+                const mobileLanguageText = document.getElementById('mobileLanguageText');
+                if (mobileLanguageText) {
+                    mobileLanguageText.textContent = lang.languageText;
+                }
+                
+                const mobileMenuLanguageText = document.getElementById('mobileMenuLanguageText');
+                if (mobileMenuLanguageText) {
+                    mobileMenuLanguageText.textContent = lang.languageText;
+                }
+            }
+            
+            console.log('Content updated for language:', currentLanguage);
+        }
+        
+        // Mobile Menu Toggle Function (for compatibility)
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('hidden');
+            }
+        }
+        
+        // Modal Functions
+        function openModal() {
+            document.getElementById('sakshiModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+        
+        function closeModal() {
+            document.getElementById('sakshiModal').classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+        
+        // Close modal when clicking outside the modal content
+        document.getElementById('sakshiModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+        
+        // Ensure functions are available globally
+        window.toggleLanguage = toggleLanguage;
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        
+        // Initialize on DOM content loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial language state
+            console.log('DOM loaded, initializing language toggle');
+            updateContent();
+            
+            // Create a completely isolated event handler
+            function setupLanguageToggle() {
+                const buttons = [
+                    'languageToggle',
+                    'mobileLanguageToggle', 
+                    'mobileMenuLanguageToggle'
+                ];
+                
+                buttons.forEach(buttonId => {
+                    const button = document.getElementById(buttonId);
+                    if (button) {
+                        // Remove all existing event listeners by cloning the element
+                        const newButton = button.cloneNode(true);
+                        button.parentNode.replaceChild(newButton, button);
+                        
+                        // Add our specific event listener
+                        newButton.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            e.stopImmediatePropagation();
+                            
+                            console.log('Language toggle clicked:', buttonId);
+                            
+                            // Toggle language
+                            currentLanguage = currentLanguage === 'english' ? 'telugu' : 'english';
+                            updateContent();
+                            console.log('Language changed to:', currentLanguage);
+                            
+                            return false;
+                        }, { capture: true, passive: false });
+                        
+                        console.log('Language toggle listener added for:', buttonId);
+                    }
+                });
+            }
+            
+            // Setup mobile menu toggle with the same protection
+            function setupMobileMenuToggle() {
+                const mobileMenuButton = document.getElementById('mobileMenuButton');
+                if (mobileMenuButton) {
+                    // Remove all existing event listeners by cloning the element
+                    const newButton = mobileMenuButton.cloneNode(true);
+                    mobileMenuButton.parentNode.replaceChild(newButton, mobileMenuButton);
+                    
+                    // Add our specific event listener
+                    newButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        
+                        console.log('Mobile menu toggle clicked');
+                        
+                        // Toggle mobile menu
+                        const mobileMenu = document.getElementById('mobileMenu');
+                        if (mobileMenu) {
+                            mobileMenu.classList.toggle('hidden');
+                            console.log('Mobile menu toggled');
+                        }
+                        
+                        return false;
+                    }, { capture: true, passive: false });
+                    
+                    console.log('Mobile menu toggle listener added');
+                }
+            }
+            
+            // Setup both with a delay to ensure it runs after all other scripts
+            setTimeout(function() {
+                setupLanguageToggle();
+                setupMobileMenuToggle();
+                setupTourPackageModals();
+            }, 200);
+        });
+
+        // Tour Package Modal Functions
+        function setupTourPackageModals() {
+            // Get all eye buttons
+            const eyeButtons = document.querySelectorAll('.fas.fa-eye');
+            
+            eyeButtons.forEach((eyeButton, index) => {
+                eyeButton.parentElement.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    // Determine which package based on the button's position
+                    const packageKeys = ['srisailam', 'bramarambika', 'templeComplex', 'hourlyCab1', 'hourlyCab2', 'hyderabadTemple', 'yadagirigutta', 'damScenic', 'hyderabadSightseeing'];
+                    const packageKey = packageKeys[index];
+                    
+                    if (packageKey && tourPackagesData[packageKey]) {
+                        openTourPackageModal(tourPackagesData[packageKey]);
+                    }
+                });
+            });
+            
+            // Close modal functionality
+            const modal = document.getElementById('tourPackageModal');
+            const closeButton = document.getElementById('closeModal');
+            
+            closeButton.addEventListener('click', closeTourPackageModal);
+            
+            // Close when clicking outside the modal content
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeTourPackageModal();
+                }
+            });
+            
+            // Close with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeTourPackageModal();
+                }
+            });
+        }
+        
+        function openTourPackageModal(packageData) {
+            const modal = document.getElementById('tourPackageModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSubtitle = document.getElementById('modalSubtitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalImage = document.getElementById('modalImage');
+            const modalHighlights = document.getElementById('modalHighlights');
+            const modalTourDetails = document.getElementById('modalTourDetails');
+            
+            // Populate modal content
+            modalTitle.textContent = packageData.title;
+            modalSubtitle.textContent = packageData.subtitle;
+            modalDescription.textContent = packageData.description;
+            modalImage.src = packageData.image;
+            modalImage.alt = packageData.title;
+            
+            // Populate highlights
+            modalHighlights.innerHTML = '';
+            packageData.highlights.forEach(highlight => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center text-gray-600';
+                li.innerHTML = `<i class="fas fa-check text-green-500 mr-2"></i>${highlight}`;
+                modalHighlights.appendChild(li);
+            });
+            
+            // Populate tour details
+            modalTourDetails.innerHTML = '';
+            packageData.details.forEach(detail => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center text-gray-600';
+                div.innerHTML = `<i class="fas fa-info-circle text-blue-500 mr-2"></i>${detail}`;
+                modalTourDetails.appendChild(div);
+            });
+            
+            // Show modal
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+        
+        function closeTourPackageModal() {
+            const modal = document.getElementById('tourPackageModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Restore background scrolling
+        }
+    </script>
+</body>
+</html>
